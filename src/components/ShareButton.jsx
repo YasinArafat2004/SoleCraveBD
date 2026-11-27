@@ -8,7 +8,7 @@ const ShareButton = ({ product }) => {
   const [showPopup, setShowPopup] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const shareUrl = `${window.location.origin}/SoleCraveBD/product/${product.id}`; 
+  const shareUrl = `${window.location.origin}/product/${product.id}`; 
   const shareText = `Check out the ${product.name} on SoleCrave!`;
 
   const handleIconClick = (e) => {

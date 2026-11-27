@@ -62,11 +62,9 @@ function App() {
 
   return (
     <CartProvider>
-      <Router basename="/SoleCraveBD">
+      <Router>
         {initialLoading && <LoadingScreen isFading={isSplashFading} />}
         <div className="app">
-
-        {initialLoading && <LoadingScreen />}
           <FacebookBrowserAlert />
 
           <Navbar
