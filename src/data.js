@@ -16,7 +16,7 @@ export const products = [
     name: "New Balance 9060 black castlerock", 
     image: "https://res.cloudinary.com/a94ialuw/image/upload/v1788600108/IMG_0737.jpg", 
     brand: "new balance",
-    price: 3500, 
+    price: 4500, 
     category: "All",
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600110/IMG_0731.jpg",
@@ -29,8 +29,8 @@ export const products = [
     name: "Nike SB Dunk Low TRD", 
     image: "https://res.cloudinary.com/a94ialuw/image/upload/v1788600105/IMG_0075.jpg", 
     brand: "nike",
-    price: 3500, 
-    category: "Woman",
+    price: 3200, 
+    category: "All",
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600106/IMG_0071.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600105/IMG_0070.jpg",
@@ -107,7 +107,7 @@ export const products = [
     name: "New Balance 9060 Grey Day", 
     image: "https://res.cloudinary.com/a94ialuw/image/upload/v1788934590/IMG_9916.jpg", 
     brand:"new balance",
-    price: 3000, 
+    price: 3500, 
     category: "Man",
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788934593/IMG_9919.jpg",
@@ -145,8 +145,8 @@ export const products = [
     id: 12, 
     name: "Nike J1 Guava Ice", 
     image: "https://res.cloudinary.com/a94ialuw/image/upload/v1792333819/IMG_7388.jpg", 
-    price: 2499, 
-    category: "Woman",
+    price: 2400, 
+    category: "All",
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332637/IMG_7389.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332637/IMG_7390.jpg",
@@ -158,8 +158,8 @@ export const products = [
     name: "Mind 001 off-white", 
     image: "https://res.cloudinary.com/a94ialuw/image/upload/v1788600111/IMG_0297.jpg", 
     brand: "nike",
-    price: 2499, 
-    category: "Woman",
+    price: 3000, 
+    category: "Man",
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600113/IMG_0292.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600113/IMG_0293.jpg",
@@ -177,6 +177,133 @@ export const products = [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792494958/IMG_20260926_132953_049.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332637/IMG_7632.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332637/IMG_7633.jpg"
+    ]
+  },
+  {
+    id: 15,
+    name: "Air Jordan 1 Retro Low OG SP",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/v1795856991/IMG_3300.jpg",
+    brand: "nike-jordan",
+    price: 3300,
+    category: "Man",
+    images: [
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795856992/IMG_3301.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795856992/IMG_3302.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795856992/IMG_3303.jpg"
+    ]
+  },
+  {
+    id: 16,
+    name: "Nike Pegasus 41",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/v1795856815/IMG_3277.jpg",
+    brand: "nike",
+    price: 2500,
+    category: "Man",
+    images: [
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795856816/IMG_3286.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795856816/IMG_3279.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795856818/IMG_3282.jpg"
+    ]
+  },
+  {
+    id: 17,
+    name: "Air Jordan 1 Milan",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/v1792494958/IMG_20260926_131311_296.jpg",
+    brand: "nike-jordan",
+    price: 2300,
+    category: "Man",
+    images: [
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1792494957/IMG_20260926_131254_040.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1792494957/IMG_20260926_131304_807.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1792494958/IMG_20260926_131256_647.jpg"
+    ]
+  },
+  {
+    id: 18,
+    name: "new balance 9060 Bodega",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/v1795857893/IMG_9896.jpg",
+    brand: "new balance",
+    price: 4500,
+    category: "All",
+    images: [
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857894/IMG_9892.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857892/IMG_9893.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857895/IMG_9901.jpg"
+    ]
+  },
+  {
+    id: 19,
+    name: "new balance 9060 Triple Black",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/v1795857885/IMG_9932.jpg",
+    brand: "new balance",
+    price: 3500,
+    category: "All",
+    images: [
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857888/IMG_9936.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857892/IMG_9934.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857893/IMG_9935.jpg"
+    ]
+  },
+  {
+    id: 20,
+    name: "Nike Air Force 1 Fossil",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/v1795857687/IMG_3074.jpg",
+    brand: "nike-air-force-1",
+    price: 3200,
+    category: "All",
+    images: [
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857687/IMG_3076.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857691/IMG_3075.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857686/IMG_3078.jpg"
+    ]
+  },
+  {
+    id: 21,
+    name: "Nike Air Force 1  x The North Face x Stüssy",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/v1795857686/IMG_3219.jpg",
+    brand: "nike-air-force-1",
+    price: 3200,
+    category: "All",
+    images: [
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857681/IMG_3221.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857686/IMG_3220.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857687/IMG_3222.jpg"
+    ]
+  },
+  {
+    id: 22,
+    name: "Air Jordan 1 Low",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/v1792332636/IMG_7548.jpg",
+    brand: "nike-jordan",
+    price: 2300,
+    category: "All",
+    images: [
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1792332636/IMG_7549.jpg"
+    ]
+  },
+  {
+    id: 23,
+    name: "Adidas samba maroon",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/v1795857677/IMG_3317.jpg",
+    brand: "adidas",
+    price: 1900,
+    category: "All",
+    images: [
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857680/IMG_3313.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857679/IMG_3319.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795857680/IMG_3320.jpg"
+    ]
+  },
+  {
+    id: 24,
+    name: "Adidas samba OG",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/v1795858196/IMG_7092.jpg",
+    brand: "adidas",
+    price: 1900,
+    category: "All",
+    images: [
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795858193/IMG_7719.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1795858194/IMG_7720.jpg"
     ]
   }
 ];
