@@ -821,18 +821,20 @@ textarea:focus-visible {
    ========================================================= */
 
 .about-container {
-  width: min(100%, 1200px);
+  width: 100%;
   padding: clamp(1.25rem, 4vw, 2rem) var(--sc-page-padding);
-  margin: 0 auto;
+  margin: 0;
   flex: 1;
+  text-align: left;
 }
 
 .back-arrow {
-  display: inline-flex;
+ display: flex;
   align-items: center;
   gap: 0.5rem;
+  width: fit-content;
   min-height: 42px;
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  margin: 0 auto clamp(1.25rem, 3vw, 2rem) 0;
   padding: 0.35rem 0;
 
   border: 0;
@@ -855,6 +857,8 @@ textarea:focus-visible {
   align-items: flex-start;
   gap: clamp(2rem, 5vw, 4rem);
   flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .product-image-section {
@@ -1198,7 +1202,7 @@ textarea:focus-visible {
   padding: 1.5rem;
   margin-top: 1.5rem;
   text-align: right;
-  background: var(--sc-surface);
+  background: black;
   border: 1px solid var(--sc-border);
   border-radius: var(--sc-radius-md);
   box-shadow: var(--sc-shadow-sm);
@@ -1843,15 +1847,6 @@ textarea:focus-visible {
     font-size: 0.88rem;
   }
 
-  .about-container {
-    padding-top: 1rem;
-  }
-
-  .back-arrow {
-    margin-bottom: 1rem;
-    font-size: 0.95rem;
-  }
-
   .product-info-section h1 {
     font-size: 1.55rem;
   }
@@ -2316,4 +2311,58 @@ textarea:focus-visible {
     align-items: flex-start;
     gap: 0.5rem;
   }
+}
+
+/* --- SIZE BOXES --- */
+.size-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.size-box {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--sc-border);
+  border-radius: var(--sc-radius-sm);
+  background: var(--sc-surface);
+  color: var(--sc-text-dark);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 650;
+  transition: border-color var(--sc-transition-fast), background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast);
+}
+
+.size-box:hover {
+  border-color: var(--sc-accent);
+}
+
+.size-box:active {
+  transform: scale(0.95);
+}
+
+.size-box.selected {
+  background: var(--sc-text-dark);
+  border-color: var(--sc-text-dark);
+  color: #ffffff;
+}
+
+.selected-size-note {
+  margin-top: 0.6rem;
+  color: var(--sc-muted);
+  font-size: 0.9rem;
+}
+
+/* Show cart count badge on mobile too */
+.nav-links a .cart-badge {
+  display: inline-flex;
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  font-size: 0.65rem;
+  min-width: 17px;
+  min-height: 17px;
+  padding: 1px 5px;
+  line-height: 1;
 }

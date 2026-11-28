@@ -64,8 +64,8 @@ const Cart = () => {
                 </button>
               </div>
 
-              <p>Price: ${item.price}</p>
-              <p className="cart-item-total">Total: ${(item.price * item.quantity).toFixed(2)}</p>
+              <p>Price: ট{item.price}</p>
+              <p className="cart-item-total">Total: ট{(item.price * item.quantity).toFixed(2)}</p>
             </div>
             <button className="remove-item-btn" onClick={() => removeFromCart(item.id, item.size)}>
               Remove
@@ -75,7 +75,7 @@ const Cart = () => {
       </div>
 
       <div className="cart-summary">
-        <h2>Total: ${getTotal().toFixed(2)}</h2>
+        <h2>Total: ট{getTotal().toFixed(2)}</h2>
         <p>Items: {getTotalItems()}</p>
         <div className="cart-actions">
           <button className="clear-cart-btn" onClick={clearCart}>
@@ -96,11 +96,11 @@ const Cart = () => {
               <h4>Order Summary</h4>
               {cart.map((item) => (
                 <p key={`${item.id}-${item.size}`}>
-                  {item.name} (Size: {item.size}) x{item.quantity} = $
+                  {item.name} (Size: {item.size}) x{item.quantity} = ট
                   {(item.price * item.quantity).toFixed(2)}
                 </p>
               ))}
-              <p className="total-preview">Total: ${getTotal().toFixed(2)}</p>
+              <p className="total-preview">Total: ট{getTotal().toFixed(2)}</p>
             </>
           }
         />

@@ -6,6 +6,7 @@ export const products = [
     brand: "nike",
     price: 3000, 
     category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600110/IMG_1083.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600111/IMG_1084.jpg"
@@ -18,6 +19,7 @@ export const products = [
     brand: "new balance",
     price: 4500, 
     category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600110/IMG_0731.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600111/IMG_0740.jpg",
@@ -31,6 +33,7 @@ export const products = [
     brand: "nike",
     price: 3200, 
     category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600106/IMG_0071.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600105/IMG_0070.jpg",
@@ -44,6 +47,7 @@ export const products = [
     brand: "adidas",
     price: 3500, 
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600108/IMG_0066.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600109/IMG_0063.jpg",
@@ -57,6 +61,7 @@ export const products = [
     brand: "nike",
     price: 3000, 
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792331905/IMG_9947.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792331906/IMG_9944.jpg",
@@ -70,6 +75,7 @@ export const products = [
     brand: "adidas",
     price: 2500, 
     category: "Woman",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332645/IMG_7061.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332646/IMG_7063.jpg",
@@ -83,6 +89,7 @@ export const products = [
     brand: "nike",
     price: 2600, 
     category: "Woman",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332639/IMG_7394.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332639/IMG_7396.jpg",
@@ -96,6 +103,7 @@ export const products = [
     brand: "nike",
     price: 2300, 
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332633/IMG_7697.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332633/IMG_7699.jpg",
@@ -109,6 +117,7 @@ export const products = [
     brand:"new balance",
     price: 3500, 
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788934593/IMG_9919.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788934590/IMG_9917.jpg",
@@ -123,6 +132,7 @@ export const products = [
     brand: "nike",
     price: 2300, 
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332634/IMG_7616.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332634/IMG_7617.jpg",
@@ -135,6 +145,7 @@ export const products = [
     image: "https://res.cloudinary.com/a94ialuw/image/upload/v1792332635/IMG_7657.jpg", 
     price: 2500, 
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332635/IMG_7661.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332636/IMG_7658.jpg",
@@ -147,6 +158,7 @@ export const products = [
     image: "https://res.cloudinary.com/a94ialuw/image/upload/v1792333819/IMG_7388.jpg", 
     price: 2400, 
     category: "All",
+    sizes: ['EU 40', 'EU 41'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332637/IMG_7389.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332637/IMG_7390.jpg",
@@ -160,6 +172,7 @@ export const products = [
     brand: "nike",
     price: 3000, 
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600113/IMG_0292.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1788600113/IMG_0293.jpg",
@@ -173,10 +186,11 @@ export const products = [
     brand: "adidas",
     price: 2500,
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792494958/IMG_20260926_132953_049.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/v1792332637/IMG_7632.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/v1792332637/IMG_7633.jpg"
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1792494959/IMG_20260926_133000_114.jpg",
+      "https://res.cloudinary.com/a94ialuw/image/upload/v1792494959/IMG_20260926_132956_933.jpg"
     ]
   },
   {
@@ -186,6 +200,7 @@ export const products = [
     brand: "nike-jordan",
     price: 3300,
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795856992/IMG_3301.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795856992/IMG_3302.jpg",
@@ -199,6 +214,7 @@ export const products = [
     brand: "nike",
     price: 2500,
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795856816/IMG_3286.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795856816/IMG_3279.jpg",
@@ -212,6 +228,7 @@ export const products = [
     brand: "nike-jordan",
     price: 2300,
     category: "Man",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792494957/IMG_20260926_131254_040.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792494957/IMG_20260926_131304_807.jpg",
@@ -225,6 +242,7 @@ export const products = [
     brand: "new balance",
     price: 4500,
     category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795857894/IMG_9892.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795857892/IMG_9893.jpg",
@@ -238,6 +256,7 @@ export const products = [
     brand: "new balance",
     price: 3500,
     category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795857888/IMG_9936.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795857892/IMG_9934.jpg",
@@ -251,6 +270,7 @@ export const products = [
     brand: "nike-air-force-1",
     price: 3200,
     category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795857687/IMG_3076.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795857691/IMG_3075.jpg",
@@ -264,6 +284,7 @@ export const products = [
     brand: "nike-air-force-1",
     price: 3200,
     category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795857681/IMG_3221.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795857686/IMG_3220.jpg",
@@ -277,6 +298,7 @@ export const products = [
     brand: "nike-jordan",
     price: 2300,
     category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1792332636/IMG_7549.jpg"
     ]
@@ -288,6 +310,7 @@ export const products = [
     brand: "adidas",
     price: 1900,
     category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795857680/IMG_3313.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795857679/IMG_3319.jpg",
@@ -301,6 +324,7 @@ export const products = [
     brand: "adidas",
     price: 1900,
     category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795858193/IMG_7719.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/v1795858194/IMG_7720.jpg"

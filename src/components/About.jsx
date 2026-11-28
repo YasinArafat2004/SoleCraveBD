@@ -28,6 +28,11 @@ const About = () => {
     );
   }
 
+  const availableSizes =
+    Array.isArray(product.sizes) && product.sizes.length > 0
+      ? product.sizes
+      : SHOE_SIZES;
+
   const uniqueImages = Array.from(
     new Set([product.image, ...(product.images || [])].filter(Boolean))
   );
@@ -88,24 +93,27 @@ Phone: ${phone}`;
             <h1>{product.name}</h1>
             <ShareButton product={product} />
           </div>
-          
+
           <p className="product-price">{product.price} ট</p>
           <p className="product-category">Category: {product.category}</p>
 
           <div className="size-selector">
-            <label htmlFor="size-select">Select Size:</label>
-            <select
-              id="size-select"
-              value={selectedSize}
-              onChange={(e) => setSelectedSize(e.target.value)}
-            >
-              <option value="">Choose size</option>
-              {SHOE_SIZES.map((size) => (
-                <option key={size} value={size}>
-                  {size}
-                </option>
+            <label>Sizes:</label>
+            <div className="size-boxes" role="radiogroup" aria-label="Select size">
+              {availableSizes.map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  role="radio"
+                  aria-checked={selectedSize === size}
+                  className={`size-box ${selectedSize === size ? 'selected' : ''}`}
+                  onClick={() => setSelectedSize(size)}
+                >
+                  {size.replace('EU ', '')}
+                </button>
               ))}
-            </select>
+            </div>
+            {selectedSize && <p className="selected-size-note">Selected: {selectedSize}</p>}
           </div>
 
           <div className="action-buttons">
