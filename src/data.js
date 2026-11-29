@@ -329,5 +329,25 @@ export const products = [
       "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795858193/IMG_7719.jpg",
       "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795858194/IMG_7720.jpg"
     ]
+  },
+  {
+    id: 25,
+    name: "jordan 1 paris",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795858194/IMG_7093.jpg",
+    brand: "nike-jordan",
+    price: 2000,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+    
+  },
+  {
+    id: 26,
+    name: "jordan 1 low green",
+    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795858193/IMG_7073.jpg",
+    brand: "nike-jordan",
+    price: 2000,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+  
   }
 ];
