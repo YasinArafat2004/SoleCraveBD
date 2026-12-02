@@ -2,338 +2,338 @@ export const products = [
   { 
     id: 1, 
     name: "Mind 001 blue light", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600104/IMG_1085.jpg", 
+    image: "/images/products/mind-001-blue-light/img-1085.webp", 
     brand: "nike",
     price: 3000, 
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600110/IMG_1083.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600111/IMG_1084.jpg"
+      "/images/products/mind-001-blue-light/img-1083.webp",
+      "/images/products/mind-001-blue-light/img-1084.webp"
     ]
   },
   { 
     id: 2, 
     name: "New Balance 9060 black castlerock", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600108/IMG_0737.jpg", 
+    image: "/images/products/new-balance-9060-black-castlerock/img-0737.webp", 
     brand: "new balance",
     price: 4500, 
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600110/IMG_0731.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600111/IMG_0740.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600105/IMG_0741.jpg"
+      "/images/products/new-balance-9060-black-castlerock/img-0731.webp",
+      "/images/products/new-balance-9060-black-castlerock/img-0740.webp",
+      "/images/products/new-balance-9060-black-castlerock/img-0741.webp"
     ]
   },
   { 
     id: 3, 
     name: "Nike SB Dunk Low TRD", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600105/IMG_0075.jpg", 
+    image: "/images/products/nike-sb-dunk-low-trd/img-0075.webp", 
     brand: "nike",
     price: 3200, 
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600106/IMG_0071.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600105/IMG_0070.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600105/IMG_0072.jpg"
+      "/images/products/nike-sb-dunk-low-trd/img-0071.webp",
+      "/images/products/nike-sb-dunk-low-trd/img-0070.webp",
+      "/images/products/nike-sb-dunk-low-trd/img-0072.webp"
     ]
   },
   { 
     id: 4, 
     name: "Adidas adizero evo sl-Black", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600108/IMG_0062.jpg", 
+    image: "/images/products/adidas-adizero-evo-sl-black/img-0062.webp", 
     brand: "adidas",
     price: 3500, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600108/IMG_0066.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600109/IMG_0063.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600112/IMG_0065.jpg"
+      "/images/products/adidas-adizero-evo-sl-black/img-0066.webp",
+      "/images/products/adidas-adizero-evo-sl-black/img-0063.webp",
+      "/images/products/adidas-adizero-evo-sl-black/img-0065.webp"
     ]
   },
   { 
     id: 5, 
     name: "Nike Zion", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792331904/IMG_9943.jpg", 
+    image: "/images/products/nike-zion/img-9943.webp", 
     brand: "nike",
     price: 3000, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792331905/IMG_9947.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792331906/IMG_9944.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792331906/IMG_9945.jpg"
+      "/images/products/nike-zion/img-9947.webp",
+      "/images/products/nike-zion/img-9944.webp",
+      "/images/products/nike-zion/img-9945.webp"
     ]
   },
   { 
     id: 6, 
     name: "Adidas campus 00 grey", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332644/IMG_7060.jpg", 
+    image: "/images/products/adidas-campus-00-grey/img-7060.webp", 
     brand: "adidas",
     price: 2500, 
     category: "Woman",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332645/IMG_7061.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332646/IMG_7063.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332645/IMG_7062.jpg"
+      "/images/products/adidas-campus-00-grey/img-7061.webp",
+      "/images/products/adidas-campus-00-grey/img-7063.webp",
+      "/images/products/adidas-campus-00-grey/img-7062.webp"
     ]
   },
   { 
     id: 7, 
     name: "Air Force 1 triple white", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332638/IMG_7393.jpg", 
+    image: "/images/products/air-force-1-triple-white/img-7393.webp", 
     brand: "nike",
     price: 2600, 
     category: "Woman",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332639/IMG_7394.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332639/IMG_7396.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332640/IMG_7395.jpg"
+      "/images/products/air-force-1-triple-white/img-7394.webp",
+      "/images/products/air-force-1-triple-white/img-7396.webp",
+      "/images/products/air-force-1-triple-white/img-7395.webp"
     ]
   },
   { 
     id: 8, 
     name: "Jordan 1 mocha", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332633/IMG_7695.jpg", 
+    image: "/images/products/jordan-1-mocha/img-7695.webp", 
     brand: "nike",
     price: 2300, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332633/IMG_7697.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332633/IMG_7699.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332634/IMG_7698.jpg"
+      "/images/products/jordan-1-mocha/img-7697.webp",
+      "/images/products/jordan-1-mocha/img-7699.webp",
+      "/images/products/jordan-1-mocha/img-7698.webp"
     ]
   },
   { 
     id: 9, 
     name: "New Balance 9060 Grey Day", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788934590/IMG_9916.jpg", 
+    image: "/images/products/new-balance-9060-grey-day/img-9916.webp", 
     brand:"new balance",
     price: 3500, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788934593/IMG_9919.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788934590/IMG_9917.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788934594/IMG_9920.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788934591/IMG_9918.jpg"
+      "/images/products/new-balance-9060-grey-day/img-9919.webp",
+      "/images/products/new-balance-9060-grey-day/img-9917.webp",
+      "/images/products/new-balance-9060-grey-day/img-9920.webp",
+      "/images/products/new-balance-9060-grey-day/img-9918.webp"
     ]
   },
   { 
     id: 10, 
     name: "travis scott Black Dark Grey", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332635/IMG_2003.jpg", 
+    image: "/images/products/travis-scott-black-dark-grey/img-2003.webp", 
     brand: "nike",
     price: 2300, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332634/IMG_7616.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332634/IMG_7617.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332634/IMG_7619.jpg"
+      "/images/products/travis-scott-black-dark-grey/img-7616.webp",
+      "/images/products/travis-scott-black-dark-grey/img-7617.webp",
+      "/images/products/travis-scott-black-dark-grey/img-7619.webp"
     ]
   },
   { 
     id: 11, 
     name: "campus black", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332635/IMG_7657.jpg", 
+    image: "/images/products/campus-black/img-7657.webp", 
     price: 2500, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332635/IMG_7661.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332636/IMG_7658.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332635/IMG_7659.jpg"
+      "/images/products/campus-black/img-7661.webp",
+      "/images/products/campus-black/img-7658.webp",
+      "/images/products/campus-black/img-7659.webp"
     ]
   },
   { 
     id: 12, 
     name: "Nike J1 Guava Ice", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792333819/IMG_7388.jpg", 
+    image: "/images/products/nike-j1-guava-ice/img-7388.webp", 
     price: 2400, 
     category: "All",
     sizes: ['EU 40', 'EU 41'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332637/IMG_7389.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332637/IMG_7390.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332638/IMG_7391.jpg"
+      "/images/products/nike-j1-guava-ice/img-7389.webp",
+      "/images/products/nike-j1-guava-ice/img-7390.webp",
+      "/images/products/nike-j1-guava-ice/img-7391.webp"
     ]
   },
   { 
     id: 13, 
     name: "Mind 001 off-white", 
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600111/IMG_0297.jpg", 
+    image: "/images/products/mind-001-off-white/img-0297.webp", 
     brand: "nike",
     price: 3000, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600113/IMG_0292.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600113/IMG_0293.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1788600113/IMG_0296.jpg"
+      "/images/products/mind-001-off-white/img-0292.webp",
+      "/images/products/mind-001-off-white/img-0293.webp",
+      "/images/products/mind-001-off-white/img-0296.webp"
     ]
   },
   {
     id: 14,
     name: "Adidas charcoal black",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792494960/IMG_20260926_133016_341.jpg",
+    image: "/images/products/adidas-charcoal-black/img-20260926-133016-341.webp",
     brand: "adidas",
     price: 2500,
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792494958/IMG_20260926_132953_049.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792494959/IMG_20260926_133000_114.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792494959/IMG_20260926_132956_933.jpg"
+      "/images/products/adidas-charcoal-black/img-20260926-132953-049.webp",
+      "/images/products/adidas-charcoal-black/img-20260926-133000-114.webp",
+      "/images/products/adidas-charcoal-black/img-20260926-132956-933.webp"
     ]
   },
   {
     id: 15,
     name: "Air Jordan 1 Retro Low OG SP",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795856991/IMG_3300.jpg",
+    image: "/images/products/air-jordan-1-retro-low-og-sp/img-3300.webp",
     brand: "nike-jordan",
     price: 3300,
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795856992/IMG_3301.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795856992/IMG_3302.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795856992/IMG_3303.jpg"
+      "/images/products/air-jordan-1-retro-low-og-sp/img-3301.webp",
+      "/images/products/air-jordan-1-retro-low-og-sp/img-3302.webp",
+      "/images/products/air-jordan-1-retro-low-og-sp/img-3303.webp"
     ]
   },
   {
     id: 16,
     name: "Nike Pegasus 41",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795856815/IMG_3277.jpg",
+    image: "/images/products/nike-pegasus-41/img-3277.webp",
     brand: "nike",
     price: 2500,
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795856816/IMG_3286.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795856816/IMG_3279.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795856818/IMG_3282.jpg"
+      "/images/products/nike-pegasus-41/img-3286.webp",
+      "/images/products/nike-pegasus-41/img-3279.webp",
+      "/images/products/nike-pegasus-41/img-3282.webp"
     ]
   },
   {
     id: 17,
     name: "Air Jordan 1 Milan",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792494958/IMG_20260926_131311_296.jpg",
+    image: "/images/products/air-jordan-1-milan/img-20260926-131311-296.webp",
     brand: "nike-jordan",
     price: 2300,
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792494957/IMG_20260926_131254_040.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792494957/IMG_20260926_131304_807.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792494958/IMG_20260926_131256_647.jpg"
+      "/images/products/air-jordan-1-milan/img-20260926-131254-040.webp",
+      "/images/products/air-jordan-1-milan/img-20260926-131304-807.webp",
+      "/images/products/air-jordan-1-milan/img-20260926-131256-647.webp"
     ]
   },
   {
     id: 18,
     name: "new balance 9060 Bodega",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857893/IMG_9896.jpg",
+    image: "/images/products/new-balance-9060-bodega/img-9896.webp",
     brand: "new balance",
     price: 4500,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857894/IMG_9892.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857892/IMG_9893.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857895/IMG_9901.jpg"
+      "/images/products/new-balance-9060-bodega/img-9892.webp",
+      "/images/products/new-balance-9060-bodega/img-9893.webp",
+      "/images/products/new-balance-9060-bodega/img-9901.webp"
     ]
   },
   {
     id: 19,
     name: "new balance 9060 Triple Black",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857885/IMG_9932.jpg",
+    image: "/images/products/new-balance-9060-triple-black/img-9932.webp",
     brand: "new balance",
     price: 3500,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857888/IMG_9936.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857892/IMG_9934.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857893/IMG_9935.jpg"
+      "/images/products/new-balance-9060-triple-black/img-9936.webp",
+      "/images/products/new-balance-9060-triple-black/img-9934.webp",
+      "/images/products/new-balance-9060-triple-black/img-9935.webp"
     ]
   },
   {
     id: 20,
     name: "Nike Air Force 1 Fossil",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857687/IMG_3074.jpg",
+    image: "/images/products/nike-air-force-1-fossil/img-3074.webp",
     brand: "nike-air-force-1",
     price: 3200,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857687/IMG_3076.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857691/IMG_3075.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857686/IMG_3078.jpg"
+      "/images/products/nike-air-force-1-fossil/img-3076.webp",
+      "/images/products/nike-air-force-1-fossil/img-3075.webp",
+      "/images/products/nike-air-force-1-fossil/img-3078.webp"
     ]
   },
   {
     id: 21,
     name: "Nike Air Force 1  x The North Face x Stüssy",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857686/IMG_3219.jpg",
+    image: "/images/products/nike-air-force-1-x-the-north-face-x-st-ssy/img-3219.webp",
     brand: "nike-air-force-1",
     price: 3200,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857681/IMG_3221.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857686/IMG_3220.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857687/IMG_3222.jpg"
+      "/images/products/nike-air-force-1-x-the-north-face-x-st-ssy/img-3221.webp",
+      "/images/products/nike-air-force-1-x-the-north-face-x-st-ssy/img-3220.webp",
+      "/images/products/nike-air-force-1-x-the-north-face-x-st-ssy/img-3222.webp"
     ]
   },
   {
     id: 22,
     name: "Air Jordan 1 Low",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332636/IMG_7548.jpg",
+    image: "/images/products/air-jordan-1-low/img-7548.webp",
     brand: "nike-jordan",
     price: 2300,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1792332636/IMG_7549.jpg"
+      "/images/products/air-jordan-1-low/img-7549.webp"
     ]
   },
   {
     id: 23,
     name: "Adidas samba maroon",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857677/IMG_3317.jpg",
+    image: "/images/products/adidas-samba-maroon/img-3317.webp",
     brand: "adidas",
     price: 1900,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857680/IMG_3313.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857679/IMG_3319.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795857680/IMG_3320.jpg"
+      "/images/products/adidas-samba-maroon/img-3313.webp",
+      "/images/products/adidas-samba-maroon/img-3319.webp",
+      "/images/products/adidas-samba-maroon/img-3320.webp"
     ]
   },
   {
     id: 24,
     name: "Adidas samba OG",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795858196/IMG_7092.jpg",
+    image: "/images/products/adidas-samba-og/img-7092.webp",
     brand: "adidas",
     price: 1900,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795858193/IMG_7719.jpg",
-      "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795858194/IMG_7720.jpg"
+      "/images/products/adidas-samba-og/img-7719.webp",
+      "/images/products/adidas-samba-og/img-7720.webp"
     ]
   },
   {
     id: 25,
     name: "jordan 1 paris",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795858194/IMG_7093.jpg",
+    image: "/images/products/jordan-1-paris/img-7093.webp",
     brand: "nike-jordan",
     price: 2000,
     category: "All",
@@ -343,7 +343,7 @@ export const products = [
   {
     id: 26,
     name: "jordan 1 low green",
-    image: "https://res.cloudinary.com/a94ialuw/image/upload/q_auto:best,f_auto/v1795858193/IMG_7073.jpg",
+    image: "/images/products/jordan-1-low-green/img-7073.webp",
     brand: "nike-jordan",
     price: 2000,
     category: "All",

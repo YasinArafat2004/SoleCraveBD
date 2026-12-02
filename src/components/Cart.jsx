@@ -1,3 +1,4 @@
+import { thumb } from '../utils/img';
 // src/components/Cart.jsx
 import { useState } from 'react';
 import { useCart } from './CartContext';
@@ -41,7 +42,7 @@ const Cart = () => {
       <div className="cart-items">
         {cart.map((item) => (
           <div key={`${item.id}-${item.size}`} className="cart-item">
-            <img src={item.image} alt={item.name} className="cart-item-image" loading="lazy" />
+            <img src={thumb(item.image)} alt={item.name} className="cart-item-image" loading="lazy" />
             <div className="cart-item-details">
               <h3>{item.name}</h3>
               <p>Size: {item.size}</p>

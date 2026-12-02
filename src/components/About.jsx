@@ -1,3 +1,4 @@
+import { thumb } from '../utils/img';
 // src/components/About.jsx
 import { useParams, useNavigate } from 'react-router-dom';
 import { products } from '../data';
@@ -76,7 +77,7 @@ Phone: ${phone}`;
               {uniqueImages.map((img, idx) => (
                 <img
                   key={img}
-                  src={img}
+                  src={thumb(img)}
                   alt={`${product.name} view ${idx + 1}`}
                   loading="lazy"
                   className={`thumbnail ${selectedImage === img ? 'active-thumbnail' : ''}`}

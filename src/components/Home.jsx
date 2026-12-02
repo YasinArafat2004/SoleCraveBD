@@ -11,12 +11,12 @@ import 'swiper/css/effect-coverflow';
 
 const OfferSlider = () => {
   const slides = [
-    { id: 1, image: 'https://res.cloudinary.com/a94ialuw/image/upload/v1788600111/IMG_0297.jpg', title: 'New Collection 2025', subtitle: 'Step into style' },
-    { id: 2, image: 'https://res.cloudinary.com/a94ialuw/image/upload/v1792333819/IMG_7388.jpg', title: 'Up to 40% Off', subtitle: 'Limited time offer' },
-    { id: 3, image: 'https://res.cloudinary.com/a94ialuw/image/upload/v1792494960/IMG_20260926_133016_341.jpg', title: 'Exclusive Sneakers', subtitle: 'Shop now' },
-    { id: 4, image: 'https://res.cloudinary.com/a94ialuw/image/upload/v1788600104/IMG_1085.jpg', title: 'Summer Sale', subtitle: 'Get ready for summer' },
-    { id: 5, image: 'https://res.cloudinary.com/a94ialuw/image/upload/v1788600105/IMG_0075.jpg', title: 'New Arrivals', subtitle: 'Check out the latest' },
-    { id: 6, image: 'https://res.cloudinary.com/a94ialuw/image/upload/v1788600108/IMG_0062.jpg', title: 'Limited Edition', subtitle: 'Exclusive designs' },
+    { id: 1, image: '/images/products/mind-001-off-white/img-0297.webp', title: 'New Collection 2025', subtitle: 'Step into style' },
+    { id: 2, image: '/images/products/nike-j1-guava-ice/img-7388.webp', title: 'Up to 40% Off', subtitle: 'Limited time offer' },
+    { id: 3, image: '/images/products/adidas-charcoal-black/img-20260926-133016-341.webp', title: 'Exclusive Sneakers', subtitle: 'Shop now' },
+    { id: 4, image: '/images/products/mind-001-blue-light/img-1085.webp', title: 'Summer Sale', subtitle: 'Get ready for summer' },
+    { id: 5, image: '/images/products/nike-sb-dunk-low-trd/img-0075.webp', title: 'New Arrivals', subtitle: 'Check out the latest' },
+    { id: 6, image: '/images/products/adidas-adizero-evo-sl-black/img-0062.webp', title: 'Limited Edition', subtitle: 'Exclusive designs' },
   ];
 
   return (

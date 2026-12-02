@@ -1,3 +1,4 @@
+import { thumb } from '../utils/img';
 // src/components/Card.jsx
 import { useNavigate } from 'react-router-dom';
 import ShareButton from './ShareButton';
@@ -14,7 +15,7 @@ const Card = ({ product }) => {
       </div>
 
       <div className="product-card-content" onClick={goToProduct}>
-        <img src={product.image} alt={product.name} className="product-image" loading="lazy" />
+        <img src={thumb(product.image)} alt={product.name} className="product-image" loading="lazy" />
         <h3>{product.name}</h3>
         <p>{product.price} ৳</p>
         <button 
