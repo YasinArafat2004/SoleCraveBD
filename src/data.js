@@ -349,5 +349,15 @@ export const products = [
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
   
-  }
+  },
+  {
+    id: 27,
+    name: "Fear_of_God 1 Black",
+    image: "/images/products/fear-of-god/fear-of-god-1-6d699e.webp",
+    brand: "adidas",
+    price: 3000,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+    
+  },
 ];
