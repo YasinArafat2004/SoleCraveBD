@@ -429,7 +429,7 @@ export const products = [
     regularPrice: 6500,
     price: 5500,
     category: "All",
-    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44','eu 45'],
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44','EU 45'],
     image: "/images/products/new-balance-chocolate/new-balance-chocolate-1-d40dbd.webp",
     images: [
       "/images/products/new-balance-chocolate/new-balance-chocolate-2-a262b2.webp",
