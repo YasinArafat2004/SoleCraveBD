@@ -1,15 +1,31 @@
 /* =========================================================
-   SoleCrave — App.css (merged)
-   Professional responsive theme
+   SoleCrave — App.css (cleaned)
    ---------------------------------------------------------
-   - Single source of truth: all colors/spacing live in :root.
-   - Preserves the existing class names used by the React UI.
-   - Product images keep their full 3:4 portrait composition.
-   - No fixed page widths that can cause horizontal overflow.
+   TABLE OF CONTENTS
+    1. Design tokens
+    2. Reset & base
+    3. Keyframes
+    4. Navbar, search & cart badge
+    5. Category tabs & filter menu
+    6. Hero slider (Swiper)
+    7. Product grid & product card
+    8. Product detail page
+    9. Cart page
+   10. Order modal
+   11. Filter & share modals
+   12. Loading screen
+   13. Footer
+   14. Facebook browser alert
+   15. Responsive breakpoints (all media queries live here)
+   ========================================================= */
+
+
+/* =========================================================
+   1. DESIGN TOKENS
    ========================================================= */
 
 :root {
-  /* Brand palette: warm sneaker/fashion orange + premium charcoal */
+  /* Surfaces & text */
   --sc-bg: #f6f7f9;
   --sc-surface: #ffffff;
   --sc-surface-soft: #fafafa;
@@ -18,32 +34,39 @@
   --sc-muted: #71717a;
   --sc-border: #e4e4e7;
 
+  /* Brand */
   --sc-accent: #f59e0b;
   --sc-accent-dark: #d97706;
   --sc-accent-soft: rgba(245, 158, 11, 0.14);
 
+  /* Status */
   --sc-danger: #dc3545;
   --sc-danger-dark: #b42332;
   --sc-success: #22c55e;
   --sc-success-dark: #15803d;
 
+  /* Radius */
   --sc-radius-sm: 10px;
   --sc-radius-md: 14px;
   --sc-radius-lg: 20px;
 
+  /* Shadows */
   --sc-shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.06);
   --sc-shadow-md: 0 8px 24px rgba(24, 24, 27, 0.08);
   --sc-shadow-lg: 0 18px 45px rgba(24, 24, 27, 0.13);
 
+  /* Motion */
   --sc-transition-fast: 0.18s ease;
   --sc-transition: 0.3s ease;
 
+  /* Layout */
   --sc-content-max: 1400px;
   --sc-page-padding: clamp(1rem, 3vw, 2rem);
 }
 
+
 /* =========================================================
-   GLOBAL RESET & BASE
+   2. RESET & BASE
    ========================================================= */
 
 *,
@@ -99,21 +122,6 @@ button:disabled {
   color: var(--sc-text-dark);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -143,53 +151,54 @@ textarea:focus-visible {
   background: var(--sc-accent);
 }
 
+/* Respect reduced-motion preferences (covers the slider too) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
 /* =========================================================
-   KEYFRAMES
+   3. KEYFRAMES
    ========================================================= */
 
 @keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: scale(1.045);
-    opacity: 0.72;
-  }
+  0%, 100% { transform: scale(1);     opacity: 1; }
+  50%      { transform: scale(1.045); opacity: 0.72; }
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes overlayIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+
 /* =========================================================
-   APP / NAVBAR
+   4. NAVBAR, SEARCH & CART BADGE
    ========================================================= */
 
 .app {
@@ -208,10 +217,10 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
 
   width: 100%;
   padding: 0.9rem var(--sc-page-padding);
-  gap: 0.75rem 1.25rem;
 
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid rgba(228, 228, 231, 0.9);
@@ -281,6 +290,8 @@ textarea:focus-visible {
   transform: scale(0.96);
 }
 
+/* ---- Search ---- */
+
 .search-toggle,
 .search-close {
   display: inline-flex;
@@ -314,12 +325,12 @@ textarea:focus-visible {
   order: 3;
   width: 100%;
   max-height: 0;
+  padding: 0;
   overflow: hidden;
   display: flex;
   align-items: center;
   gap: 0.6rem;
   opacity: 0;
-  padding: 0;
   transition: max-height var(--sc-transition), padding var(--sc-transition), opacity var(--sc-transition);
 }
 
@@ -335,12 +346,14 @@ textarea:focus-visible {
   width: 100%;
   min-height: 44px;
   padding: 0.65rem 1.1rem;
+
   border: 1px solid var(--sc-border);
   border-radius: 999px;
   outline: none;
   background: var(--sc-surface-soft);
   color: var(--sc-text-dark);
   font-size: 1rem;
+
   transition: border-color var(--sc-transition-fast), box-shadow var(--sc-transition-fast), background-color var(--sc-transition-fast);
 }
 
@@ -358,9 +371,9 @@ textarea:focus-visible {
   flex: 0 0 auto;
   width: 42px;
   height: 42px;
+  border-radius: 50%;
   color: var(--sc-muted);
   font-size: 1.35rem;
-  border-radius: 50%;
   transition: color var(--sc-transition-fast), background-color var(--sc-transition-fast);
 }
 
@@ -369,9 +382,7 @@ textarea:focus-visible {
   background: #f1f1f3;
 }
 
-/* =========================================================
-   CART BADGE
-   ========================================================= */
+/* ---- Cart badge ---- */
 
 .cart-link {
   position: relative;
@@ -388,6 +399,7 @@ textarea:focus-visible {
   min-width: 18px;
   min-height: 18px;
   padding: 2px 5px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -403,47 +415,55 @@ textarea:focus-visible {
   line-height: 1;
 }
 
+
 /* =========================================================
-   HOME PAGE / CATEGORY FILTERS
+   5. CATEGORY TABS & FILTER MENU
    ========================================================= */
 
 .home-container {
   width: min(100%, var(--sc-content-max));
-  padding: clamp(1.5rem, 4vw, 3rem) var(--sc-page-padding);
   margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--sc-page-padding);
   flex: 1;
+}
+
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
 .category-tabs {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
   flex-wrap: wrap;
+  gap: 0.7rem;
   padding: 0.75rem var(--sc-page-padding);
-  margin: 0;
-  /* background: var(--sc-bg); */
   border-bottom: 1px solid var(--sc-border);
 }
 
 .tab-btn {
   min-height: 42px;
   padding: 0.55rem 1.25rem;
+
   border: 1.5px solid var(--sc-border);
   border-radius: 999px;
   background: var(--sc-surface);
   color: var(--sc-text);
   cursor: pointer;
+
   font-size: 0.95rem;
   font-weight: 650;
   white-space: nowrap;
+
   transition: background-color var(--sc-transition-fast), border-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
 }
 
 .tab-btn:hover {
   border-color: var(--sc-accent);
   color: var(--sc-accent-dark);
-  background: var(--sc-surface);
   transform: translateY(-1px);
 }
 
@@ -458,40 +478,90 @@ textarea:focus-visible {
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
 }
 
-/* =========================================
-   SOLECRAVE RESPONSIVE HERO SLIDER
-   ========================================= */
+/* ---- Three-dots filter menu ---- */
 
-/* Main wrapper */
+.filter-menu-container {
+  position: relative;
+  margin-left: 1rem;
+}
+
+.filter-dots-btn {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  border: none;
+  background: none;
+  color: #333;
+  font-size: 30px;
+  cursor: pointer;
+  transition: color var(--sc-transition-fast);
+}
+
+.filter-dots-btn:hover {
+  color: var(--sc-accent);
+}
+
+.filter-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.filter-dropdown button {
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  color: #333;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background var(--sc-transition-fast), color var(--sc-transition-fast);
+}
+
+.filter-dropdown button:hover {
+  background: #f4f4f4;
+  color: var(--sc-accent);
+}
+
+
+/* =========================================================
+   6. HERO SLIDER (Swiper)
+   ========================================================= */
+
 .offer-slider-wrapper {
+  position: relative;
   width: 100%;
   max-width: 100%;
   margin: 1.5rem auto 2rem;
   padding: 0;
-  position: relative;
   overflow: hidden;
-  box-sizing: border-box;
 }
 
-/* Swiper container */
 .offer-slider-wrapper .mySwiper {
   width: 100%;
   padding: 1rem 0 3.2rem;
   overflow: hidden;
-  box-sizing: border-box;
 }
 
-/* Individual slide */
 .offer-slider-wrapper .swiper-slide {
   height: auto;
   opacity: 0.58;
   transform: scale(0.96);
-  transition:
-    opacity 0.5s ease,
-    transform 0.5s ease;
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-/* Active slide */
 .offer-slider-wrapper .swiper-slide-active {
   opacity: 1;
   transform: scale(1);
@@ -502,14 +572,14 @@ textarea:focus-visible {
   position: relative;
   width: 100%;
   height: clamp(230px, 35vw, 440px);
-  border-radius: 18px;
   overflow: hidden;
-  background: #171717;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
   isolation: isolate;
+
+  background: #171717;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
 }
 
-/* Banner image */
 .offer-slider-wrapper .slide img {
   display: block;
   width: 100%;
@@ -519,7 +589,6 @@ textarea:focus-visible {
   transition: transform 0.8s ease;
 }
 
-/* Gentle zoom on the active slide */
 .offer-slider-wrapper .swiper-slide-active .slide img {
   transform: scale(1.025);
 }
@@ -550,42 +619,34 @@ textarea:focus-visible {
 
   width: auto;
   max-width: 620px;
-  box-sizing: border-box;
-
   padding: clamp(12px, 2vw, 22px);
-  border-radius: 12px;
 
   color: #fff;
   background: rgba(0, 0, 0, 0.24);
+  border-radius: 12px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
 }
 
-/* Slide heading */
 .offer-slider-wrapper .slide-overlay h2 {
   margin: 0 0 8px;
   font-size: clamp(1.15rem, 2.5vw, 2.3rem);
-  line-height: 1.15;
   font-weight: 800;
+  line-height: 1.15;
   letter-spacing: 0.5px;
   overflow-wrap: anywhere;
 }
 
-/* Slide subtitle */
 .offer-slider-wrapper .slide-overlay p {
   margin: 0;
   font-size: clamp(0.85rem, 1.4vw, 1.2rem);
-  line-height: 1.5;
   font-weight: 500;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
-/* =========================================
-   PAGINATION DOTS
-   ========================================= */
-
+/* Pagination dots */
 .offer-slider-wrapper .swiper-pagination {
   bottom: 8px !important;
   left: 0;
@@ -600,28 +661,19 @@ textarea:focus-visible {
   width: 8px;
   height: 8px;
   margin: 0 4px !important;
-  border-radius: 999px;
-
   background: #b8b8b8;
+  border-radius: 999px;
   opacity: 0.85;
-
-  transition:
-    width 0.3s ease,
-    background-color 0.3s ease,
-    opacity 0.3s ease;
+  transition: width 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
 }
 
 .offer-slider-wrapper .swiper-pagination-bullet-active {
   width: 24px;
-  border-radius: 999px;
-  background: #fca311;
+  background: var(--sc-accent);
   opacity: 1;
 }
 
-/* =========================================
-   TABLET
-   ========================================= */
-
+/* Slider — tablet */
 @media (max-width: 768px) {
   .offer-slider-wrapper {
     margin: 1rem auto 1.5rem;
@@ -646,8 +698,8 @@ textarea:focus-visible {
   }
 
   .offer-slider-wrapper .slide-overlay h2 {
-    font-size: clamp(1.1rem, 3vw, 1.6rem);
     margin-bottom: 5px;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
   }
 
   .offer-slider-wrapper .slide-overlay p {
@@ -655,10 +707,7 @@ textarea:focus-visible {
   }
 }
 
-/* =========================================
-   SMALL MOBILE
-   ========================================= */
-
+/* Slider — small mobile */
 @media (max-width: 480px) {
   .offer-slider-wrapper {
     margin: 0.75rem auto 1rem;
@@ -685,9 +734,9 @@ textarea:focus-visible {
   }
 
   .offer-slider-wrapper .slide-overlay h2 {
+    margin-bottom: 4px;
     font-size: clamp(1rem, 4.5vw, 1.3rem);
     line-height: 1.2;
-    margin-bottom: 4px;
     letter-spacing: 0.2px;
   }
 
@@ -707,17 +756,9 @@ textarea:focus-visible {
   }
 }
 
-/* Respect users who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .offer-slider-wrapper .swiper-slide,
-  .offer-slider-wrapper .slide img,
-  .offer-slider-wrapper .swiper-pagination-bullet {
-    transition: none;
-  }
-}
 
 /* =========================================================
-   PRODUCT GRID / CARDS
+   7. PRODUCT GRID & PRODUCT CARD
    ========================================================= */
 
 .products-grid {
@@ -727,74 +768,156 @@ textarea:focus-visible {
   margin-top: clamp(1.25rem, 3vw, 2rem);
 }
 
-.product-card {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-
-  padding: clamp(0.9rem, 2vw, 1.25rem);
-  overflow: hidden;
+.no-results {
+  grid-column: 1 / -1;
+  padding: 3rem 1rem;
   text-align: center;
-
-  background: var(--sc-surface);
-  border: 1px solid rgba(228, 228, 231, 0.8);
-  border-radius: var(--sc-radius-lg);
-  box-shadow: var(--sc-shadow-md);
-
-  transition: transform var(--sc-transition), box-shadow var(--sc-transition), border-color var(--sc-transition);
+  color: var(--sc-muted);
+  font-size: 1.15rem;
 }
 
-.product-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(245, 158, 11, 0.35);
+/* ---- Card shell ---- */
+
+.product-card-wrapper {
+  position: relative;
+  height: 100%;
+  background: var(--sc-surface);
+  border-radius: 18px;
+  box-shadow: var(--sc-shadow-md);
+  transition: box-shadow var(--sc-transition), border-color var(--sc-transition);
+}
+
+.product-card-wrapper:hover {
   box-shadow: var(--sc-shadow-lg);
 }
 
+.product-card-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 18px;
+  transition: border-color var(--sc-transition);
+}
+
+.product-card-wrapper:hover .product-card-content {
+  border-color: var(--sc-accent);
+}
+
+/* ---- Image area ---- */
+
+.card-image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8f8f9 0%, #efeff1 100%);
+}
+
 .product-image {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  height: auto;
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: contain;
   object-position: center;
-  border-radius: var(--sc-radius-md) var(--sc-radius-md) 0 0;
-  
-  transition: transform var(--sc-transition);
+  transition: transform 0.45s ease;
 }
 
-.product-card:hover .product-image {
-  transform: scale(1.025);
+.product-card-content:hover .product-image {
+  transform: scale(1.05);
 }
 
-.product-card h3 {
+/* Discount badge (top-left; share button sits top-right) */
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 0.25rem 0.6rem;
+
+  background: var(--sc-danger);
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(220, 53, 69, 0.3);
+
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+/* ---- Text area ---- */
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.card-title {
+  /* Keeps cards equal height for 1- or 2-line names */
+  min-height: 2.7em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   color: var(--sc-text-dark);
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-  line-height: 1.35;
-  margin-bottom: 0.45rem;
+  text-align: center;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
   font-weight: 750;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
-.product-card p {
-  color: var(--sc-accent-dark);
-  font-size: clamp(1.15rem, 1.7vw, 1.35rem);
-  line-height: 1.2;
-  font-weight: 850;
-  margin-bottom: 1.1rem;
+.card-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  padding-top: 0.6rem;
+  text-align: left;
+  border-top: 1px dashed var(--sc-border);
 }
 
+.card-regular-price {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.card-regular-price del {
+  color: #000;
+  text-decoration-line: line-through;
+  text-decoration-color: var(--sc-danger);
+  text-decoration-thickness: 2px;
+}
+
+.card-offer-price {
+  color: var(--sc-success-dark);
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+/* CTA pinned to the bottom of every card */
 .cta-btn {
   width: 100%;
   min-height: 46px;
   padding: 0.7rem 1rem;
+
   border: 0;
   border-radius: var(--sc-radius-sm);
   background: var(--sc-text-dark);
-  color: #ffffff;
+  color: #fff;
   cursor: pointer;
+
   font-size: 1rem;
   font-weight: 750;
+
   transition: background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
 }
 
@@ -808,39 +931,69 @@ textarea:focus-visible {
   transform: scale(0.98);
 }
 
-.no-results {
-  grid-column: 1 / -1;
-  padding: 3rem 1rem;
-  text-align: center;
-  color: var(--sc-muted);
-  font-size: 1.15rem;
+.card-body .cta-btn {
+  margin-top: auto;
 }
 
+/* ---- Share button on card ---- */
+
+.card-share-container {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+}
+
+.share-icon-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fdfcfc;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  color: #333;
+  cursor: pointer;
+
+  transition: background-color var(--sc-transition), color var(--sc-transition), transform var(--sc-transition);
+}
+
+.share-icon-btn:hover {
+  background: var(--sc-accent);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+
 /* =========================================================
-   PRODUCT DETAIL PAGE
+   8. PRODUCT DETAIL PAGE
    ========================================================= */
 
 .about-container {
   width: 100%;
-  padding: clamp(1.25rem, 4vw, 2rem) var(--sc-page-padding);
   margin: 0;
+  padding: clamp(1.25rem, 4vw, 2rem) var(--sc-page-padding);
   flex: 1;
   text-align: left;
 }
 
 .back-arrow {
- display: flex;
+  display: flex;
   align-items: center;
   gap: 0.5rem;
   width: fit-content;
   min-height: 42px;
-  margin: 0 auto clamp(1.25rem, 3vw, 2rem) 0;
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
   padding: 0.35rem 0;
 
   border: 0;
   background: transparent;
   color: var(--sc-text);
   cursor: pointer;
+
   font-size: 1rem;
   font-weight: 650;
 
@@ -855,11 +1008,13 @@ textarea:focus-visible {
 .product-detail {
   display: flex;
   align-items: flex-start;
-  gap: clamp(2rem, 5vw, 4rem);
   flex-wrap: wrap;
+  gap: clamp(2rem, 5vw, 4rem);
   max-width: 1200px;
   margin: 0 auto;
 }
+
+/* ---- Images ---- */
 
 .product-image-section {
   flex: 1 1 420px;
@@ -869,16 +1024,15 @@ textarea:focus-visible {
 }
 
 .detail-image {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  height: auto;
   display: block;
-
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: contain;
   object-position: center;
 
-  border-radius: var(--sc-radius-md);
   background: #f8f8f8;
+  border-radius: var(--sc-radius-md);
   box-shadow: var(--sc-shadow-md);
 
   transition: transform var(--sc-transition), box-shadow var(--sc-transition);
@@ -892,25 +1046,25 @@ textarea:focus-visible {
 .thumbnail-row {
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
   flex-wrap: wrap;
+  gap: 0.65rem;
   margin-top: 1rem;
 }
 
 .thumbnail {
-  width: clamp(58px, 7vw, 82px);
-  aspect-ratio: 3 / 4;
-  height: auto;
-  flex: 0 0 auto;
   display: block;
+  flex: 0 0 auto;
+  width: clamp(58px, 7vw, 82px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  padding: 0;
 
   object-fit: contain;
   object-position: center;
 
-  padding: 0;
+  background: #f8f8f8;
   border: 3px solid transparent;
   border-radius: var(--sc-radius-sm);
-  background: #f8f8f8;
   cursor: pointer;
 
   transition: border-color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
@@ -927,6 +1081,8 @@ textarea:focus-visible {
   transform: translateY(-2px);
 }
 
+/* ---- Info ---- */
+
 .product-info-section {
   flex: 1 1 320px;
   min-width: 0;
@@ -934,26 +1090,28 @@ textarea:focus-visible {
 }
 
 .product-info-section h1 {
+  margin-bottom: 0.6rem;
   color: var(--sc-text-dark);
   font-size: clamp(1.75rem, 4vw, 2.7rem);
   line-height: 1.12;
-  margin-bottom: 0.6rem;
   overflow-wrap: anywhere;
 }
 
 .product-price {
+  margin: 0.8rem 0;
   color: var(--sc-accent-dark);
   font-size: clamp(1.6rem, 3vw, 2.1rem);
-  line-height: 1.2;
   font-weight: 850;
-  margin: 0.8rem 0;
+  line-height: 1.2;
 }
 
 .product-category {
+  margin-bottom: 1.5rem;
   color: var(--sc-muted);
   font-size: 0.98rem;
-  margin-bottom: 1.5rem;
 }
+
+/* ---- Size selector ---- */
 
 .size-selector {
   margin: 1.5rem 0;
@@ -970,13 +1128,15 @@ textarea:focus-visible {
   width: min(100%, 220px);
   min-height: 46px;
   padding: 0.6rem 2.4rem 0.6rem 0.9rem;
+
+  background: var(--sc-surface);
   border: 1px solid var(--sc-border);
   border-radius: var(--sc-radius-sm);
   outline: none;
-  background: var(--sc-surface);
   color: var(--sc-text);
   cursor: pointer;
   font-size: 1rem;
+
   transition: border-color var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
 }
 
@@ -986,18 +1146,78 @@ textarea:focus-visible {
   box-shadow: 0 0 0 3px var(--sc-accent-soft);
 }
 
-.add-to-cart-detail {
+.size-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.size-box {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+
+  background: var(--sc-surface);
+  border: 1.5px solid var(--sc-border);
+  border-radius: var(--sc-radius-sm);
+  color: var(--sc-text-dark);
+  cursor: pointer;
+
+  font-size: 1rem;
+  font-weight: 650;
+
+  transition: border-color var(--sc-transition-fast), background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast);
+}
+
+.size-box:hover {
+  border-color: var(--sc-accent);
+}
+
+.size-box:active {
+  transform: scale(0.95);
+}
+
+.size-box.selected {
+  background: var(--sc-text-dark);
+  border-color: var(--sc-text-dark);
+  color: #fff;
+}
+
+.selected-size-note {
+  margin-top: 0.6rem;
+  color: var(--sc-muted);
+  font-size: 0.9rem;
+}
+
+/* ---- Action buttons ---- */
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.add-to-cart-detail,
+.order-now-btn {
   width: 100%;
   min-height: 52px;
   padding: 0.85rem 1rem;
+
   border: 0;
   border-radius: var(--sc-radius-sm);
-  background: var(--sc-text-dark);
-  color: #ffffff;
+  color: #fff;
   cursor: pointer;
+
   font-size: 1.1rem;
   font-weight: 750;
+
   transition: background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
+}
+
+.add-to-cart-detail {
+  background: var(--sc-text-dark);
 }
 
 .add-to-cart-detail:hover {
@@ -1006,7 +1226,17 @@ textarea:focus-visible {
   box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
 }
 
-.add-to-cart-detail:active {
+.order-now-btn {
+  background: var(--sc-success);
+}
+
+.order-now-btn:hover {
+  background: var(--sc-success-dark);
+  box-shadow: 0 8px 18px rgba(21, 128, 61, 0.18);
+}
+
+.add-to-cart-detail:active,
+.order-now-btn:active {
   transform: scale(0.985);
 }
 
@@ -1018,64 +1248,31 @@ textarea:focus-visible {
   justify-content: center;
   gap: 1.5rem;
   padding: 4rem 1.5rem;
-  text-align: center;
+
   color: var(--sc-muted);
+  text-align: center;
   font-size: 1.2rem;
 }
 
-/* =========================================================
-   ORDER NOW BUTTON
-   ========================================================= */
-
-.action-buttons {
-  display: flex;
-  gap: 0.8rem;
-  width: 100%;
-  margin-top: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.order-now-btn {
-  width: 100%;
-  min-height: 52px;
-  padding: 0.85rem 1rem;
-  border: 0;
-  border-radius: var(--sc-radius-sm);
-  background: var(--sc-success);
-  color: #ffffff;
-  cursor: pointer;
-  font-size: 1.1rem;
-  font-weight: 750;
-  transition: background-color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
-}
-
-.order-now-btn:hover {
-  background: var(--sc-success-dark);
-  box-shadow: 0 8px 18px rgba(21, 128, 61, 0.18);
-}
-
-.order-now-btn:active {
-  transform: scale(0.985);
-}
 
 /* =========================================================
-   CART PAGE
+   9. CART PAGE
    ========================================================= */
 
 .cart-container {
   width: min(100%, 950px);
   min-height: 60vh;
-  padding: clamp(2rem, 6vw, 4rem) var(--sc-page-padding);
   margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) var(--sc-page-padding);
   flex: 1;
   text-align: center;
 }
 
 .cart-container h1 {
+  margin-bottom: 0.75rem;
   color: var(--sc-text-dark);
   font-size: clamp(1.8rem, 4vw, 2.5rem);
   line-height: 1.2;
-  margin-bottom: 0.75rem;
 }
 
 .cart-container p {
@@ -1095,14 +1292,14 @@ textarea:focus-visible {
   align-items: center;
   gap: 1.25rem;
   min-width: 0;
-
   padding: 1rem;
+
   background: var(--sc-surface);
   border: 1px solid var(--sc-border);
   border-radius: var(--sc-radius-md);
   box-shadow: var(--sc-shadow-sm);
 
-  transition: box-shadow var(--sc-transition-fast), transform var(--sc-transition-fast);
+  transition: box-shadow var(--sc-transition-fast);
 }
 
 .cart-item:hover {
@@ -1110,15 +1307,16 @@ textarea:focus-visible {
 }
 
 .cart-item-image {
-  width: 80px;
-  aspect-ratio: 3 / 4;
-  height: auto;
-  flex: 0 0 auto;
   display: block;
+  flex: 0 0 auto;
+  width: 80px;
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: contain;
   object-position: center;
-  border-radius: var(--sc-radius-sm);
+
   background: #f8f8f8;
+  border-radius: var(--sc-radius-sm);
 }
 
 .cart-item-details {
@@ -1128,8 +1326,8 @@ textarea:focus-visible {
 }
 
 .cart-item-details h3 {
-  color: var(--sc-text-dark);
   margin-bottom: 0.25rem;
+  color: var(--sc-text-dark);
   overflow-wrap: anywhere;
 }
 
@@ -1149,14 +1347,17 @@ textarea:focus-visible {
 .quantity-stepper button {
   width: 32px;
   height: 32px;
+
+  background: var(--sc-surface);
   border: 1px solid var(--sc-border);
   border-radius: 50%;
-  background: var(--sc-surface);
   color: var(--sc-text);
   cursor: pointer;
+
   font-size: 1rem;
   font-weight: 750;
   line-height: 1;
+
   transition: border-color var(--sc-transition-fast), color var(--sc-transition-fast), background-color var(--sc-transition-fast), transform var(--sc-transition-fast);
 }
 
@@ -1172,8 +1373,8 @@ textarea:focus-visible {
 
 .quantity-stepper span {
   min-width: 1.5rem;
-  text-align: center;
   color: var(--sc-text-dark);
+  text-align: center;
   font-weight: 700;
 }
 
@@ -1181,12 +1382,14 @@ textarea:focus-visible {
   flex: 0 0 auto;
   min-height: 40px;
   padding: 0.5rem 0.9rem;
+
+  background: var(--sc-danger);
   border: 0;
   border-radius: var(--sc-radius-sm);
-  background: var(--sc-danger);
-  color: #ffffff;
+  color: #fff;
   cursor: pointer;
   font-weight: 700;
+
   transition: background-color var(--sc-transition-fast), transform var(--sc-transition-fast);
 }
 
@@ -1199,10 +1402,12 @@ textarea:focus-visible {
 }
 
 .cart-summary {
-  padding: 1.5rem;
   margin-top: 1.5rem;
+  padding: 1.5rem;
   text-align: right;
-  background: black;
+
+  /* Was `background: black`, which made the muted text unreadable. */
+  background: var(--sc-surface);
   border: 1px solid var(--sc-border);
   border-radius: var(--sc-radius-md);
   box-shadow: var(--sc-shadow-sm);
@@ -1212,8 +1417,8 @@ textarea:focus-visible {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 0.75rem;
   flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 1rem;
 }
 
@@ -1222,10 +1427,12 @@ textarea:focus-visible {
 .continue-shopping-btn {
   min-height: 44px;
   padding: 0.7rem 1.2rem;
+
   border: 0;
   border-radius: var(--sc-radius-sm);
   cursor: pointer;
   font-weight: 750;
+
   transition: background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
 }
 
@@ -1237,7 +1444,7 @@ textarea:focus-visible {
 
 .clear-cart-btn {
   background: var(--sc-muted);
-  color: #ffffff;
+  color: #fff;
 }
 
 .clear-cart-btn:hover {
@@ -1253,7 +1460,7 @@ textarea:focus-visible {
 .order-cart-btn:hover,
 .continue-shopping-btn:hover {
   background: var(--sc-accent-dark);
-  color: #ffffff;
+  color: #fff;
   box-shadow: 0 7px 16px rgba(217, 119, 6, 0.2);
 }
 
@@ -1261,21 +1468,28 @@ textarea:focus-visible {
   margin-top: 1rem;
 }
 
+
 /* =========================================================
-   ORDER MODAL
+   10. ORDER MODAL
    ========================================================= */
 
 .modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
+
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
-  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
   overflow-y: auto;
+
   background: rgba(0, 0, 0, 0.58);
   animation: overlayIn 0.2s ease;
 }
@@ -1285,23 +1499,22 @@ textarea:focus-visible {
   width: min(100%, 520px);
   max-height: min(90vh, 850px);
   max-height: min(90dvh, 850px);
+  padding: clamp(1.25rem, 4vw, 2rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: clamp(1.25rem, 4vw, 2rem);
 
   background: var(--sc-surface);
   border: 1px solid var(--sc-border);
   border-radius: var(--sc-radius-lg);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
-
   animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .modal-content h2 {
+  margin-bottom: 0.9rem;
   color: var(--sc-text-dark);
   font-size: clamp(1.35rem, 4vw, 1.75rem);
   line-height: 1.2;
-  margin-bottom: 0.9rem;
 }
 
 .modal-content p {
@@ -1328,12 +1541,14 @@ textarea:focus-visible {
   width: 100%;
   min-height: 46px;
   padding: 0.7rem 0.85rem;
+
+  background: var(--sc-surface);
   border: 1px solid var(--sc-border);
   border-radius: var(--sc-radius-sm);
   outline: none;
-  background: var(--sc-surface);
   color: var(--sc-text-dark);
   font-size: 1rem;
+
   transition: border-color var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
 }
 
@@ -1379,13 +1594,19 @@ textarea:focus-visible {
   border-radius: var(--sc-radius-sm);
   cursor: pointer;
   font-weight: 750;
+
   transition: background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
+}
+
+.order-submit-btn:active,
+.modal-close-btn:active {
+  transform: scale(0.98);
 }
 
 .order-submit-btn {
   padding: 0.8rem;
   background: var(--sc-success);
-  color: #ffffff;
+  color: #fff;
   font-size: 1.05rem;
 }
 
@@ -1394,36 +1615,249 @@ textarea:focus-visible {
   box-shadow: 0 7px 16px rgba(21, 128, 61, 0.16);
 }
 
-.order-submit-btn:active,
-.modal-close-btn:active {
-  transform: scale(0.98);
-}
-
 .modal-close-btn {
   margin-top: 0.5rem;
   padding: 0.6rem 1.2rem;
   background: var(--sc-danger);
-  color: #ffffff;
+  color: #fff;
 }
 
 .modal-close-btn:hover {
   background: var(--sc-danger-dark);
 }
 
+
 /* =========================================================
-   LOADING SCREEN
-   Fade is driven by React toggling the .is-fading class.
+   11. FILTER & SHARE MODALS
+   ========================================================= */
+
+/* ---- Shared overlay ---- */
+
+.filter-modal-overlay,
+.share-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Filter modal ---- */
+
+.filter-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  padding: 2rem;
+
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.3s ease;
+}
+
+.filter-modal-content h3 {
+  margin-bottom: 1.5rem;
+  color: #222;
+  text-align: center;
+  font-size: 1.4rem;
+}
+
+.modal-close-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: none;
+  background: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: color var(--sc-transition-fast);
+}
+
+.modal-close-icon:hover {
+  color: var(--sc-danger);
+}
+
+/* Price filter */
+.price-filter-modal {
+  width: 100%;
+}
+
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.price-inputs input {
+  flex: 1;
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.price-inputs span {
+  color: #555;
+  font-weight: 300;
+}
+
+.apply-filter-btn,
+.clear-filter-btn {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color var(--sc-transition-fast);
+}
+
+.apply-filter-btn {
+  margin-bottom: 0.5rem;
+  background: var(--sc-accent);
+  color: #222;
+  font-weight: 700;
+}
+
+.apply-filter-btn:hover {
+  background: var(--sc-accent-dark);
+}
+
+.clear-filter-btn {
+  /* Previously had no base background, so the hover colour looked odd. */
+  background: #f1f1f3;
+  color: var(--sc-text);
+  font-weight: 600;
+}
+
+.clear-filter-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Brand filter */
+.brand-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.brand-option {
+  padding: 0.8rem 1rem;
+
+  background: #f9f9f9;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: #333;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+
+  transition: background-color var(--sc-transition-fast), border-color var(--sc-transition-fast), color var(--sc-transition-fast);
+}
+
+.brand-option:hover {
+  background: #f0f0f0;
+}
+
+.brand-option.active {
+  background: #fff4e0;
+  border-color: var(--sc-accent);
+  color: var(--sc-accent-dark);
+}
+
+/* ---- Share popup ---- */
+
+.share-popup-content {
+  width: 100%;
+  max-width: 320px;
+  padding: 1.5rem;
+  text-align: center;
+
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.2s ease;
+}
+
+.share-popup-content h4 {
+  margin-bottom: 1.2rem;
+  color: #222;
+  font-size: 1.2rem;
+}
+
+.share-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.share-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0.8rem;
+
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+
+  transition: filter var(--sc-transition-fast);
+}
+
+.share-option:hover {
+  filter: brightness(0.9);
+}
+
+.share-option.whatsapp  { background: #25d366; }
+.share-option.facebook  { background: #1877f2; }
+.share-option.messenger { background: #0084ff; }
+.share-option.copy      { background: #333; }
+
+.share-close-btn {
+  margin-top: 1rem;
+  border: none;
+  background: none;
+  color: #777;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   12. LOADING SCREEN
+   (Fade is driven by React toggling `.is-fading`)
    ========================================================= */
 
 .loading-screen {
   position: fixed;
   inset: 0;
   z-index: 9999;
+
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
+
   background: var(--sc-surface);
   opacity: 1;
   transition: opacity 0.35s ease;
@@ -1443,8 +1877,8 @@ textarea:focus-visible {
   margin-bottom: 1.5rem;
   color: var(--sc-text-dark);
   font-size: clamp(2.5rem, 10vw, 4rem);
-  line-height: 1;
   font-weight: 900;
+  line-height: 1;
   letter-spacing: clamp(2px, 1vw, 4px);
   animation: pulse 1.5s ease-in-out infinite;
 }
@@ -1459,33 +1893,34 @@ textarea:focus-visible {
   animation: spin 1s linear infinite;
 }
 
+
 /* =========================================================
-   FOOTER
+   13. FOOTER
    ========================================================= */
 
 .site-footer {
+  margin-top: 4rem;
   background-color: #1a1a1a;
   color: #fff;
-  margin-top: 4rem;
 }
 
 .footer-content {
-  max-width: var(--sc-content-max);
-  margin: 0 auto;
-  padding: 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 1.5rem;
+  max-width: var(--sc-content-max);
+  margin: 0 auto;
+  padding: 2rem;
 }
 
 .footer-brand h2 {
+  margin-bottom: 0.3rem;
+  color: var(--sc-accent);
   font-size: 1.8rem;
-  color: #fca311;
   font-weight: 800;
   letter-spacing: 1px;
-  margin-bottom: 0.3rem;
 }
 
 .footer-brand p {
@@ -1504,61 +1939,54 @@ textarea:focus-visible {
   justify-content: center;
   width: 44px;
   height: 44px;
+
   border-radius: 50%;
   color: #fff;
-  font-size: 1.2rem;
   text-decoration: none;
-  transition: transform 0.3s ease, background 0.3s ease;
+  font-size: 1.2rem;
+
+  transition: transform var(--sc-transition), background var(--sc-transition), filter var(--sc-transition);
 }
 
-.social-icon.facebook {
-  background: #1877f2;
-}
-
-.social-icon.facebook:hover {
-  background: #0d5fc4;
+.social-icon:hover {
   transform: translateY(-3px);
 }
+
+.social-icon.facebook  { background: #1877f2; }
+.social-icon.facebook:hover  { background: #0d5fc4; }
 
 .social-icon.instagram {
   background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
 }
+.social-icon.instagram:hover { filter: brightness(1.1); }
 
-.social-icon.instagram:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.1);
-}
-
-.social-icon.whatsapp {
-  background: #25d366;
-}
-
-.social-icon.whatsapp:hover {
-  background: #128c7e;
-  transform: translateY(-3px);
-}
+.social-icon.whatsapp  { background: #25d366; }
+.social-icon.whatsapp:hover  { background: #128c7e; }
 
 .footer-bottom {
-  text-align: center;
   padding: 1rem 2rem;
+  text-align: center;
   border-top: 1px solid #333;
   color: #888;
   font-size: 0.85rem;
 }
 
+
 /* =========================================================
-   FACEBOOK BROWSER ALERT
+   14. FACEBOOK BROWSER ALERT
    ========================================================= */
 
 .fb-browser-alert {
   position: relative;
   z-index: 10000;
+
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1rem;
   flex-wrap: wrap;
+  gap: 1rem;
   padding: 1rem;
+
   background-color: #ffeb3b;
   color: #333;
   text-align: center;
@@ -1584,12 +2012,14 @@ textarea:focus-visible {
   background-color: #555;
 }
 
+
 /* =========================================================
-   RESPONSIVE BREAKPOINTS
-   (kept at the end so they override the base rules above)
+   15. RESPONSIVE BREAKPOINTS
+   Kept at the very end so they override the base rules.
+   (The slider has its own small queries in section 6.)
    ========================================================= */
 
-/* Larger screens: keep the two-column detail layout balanced. */
+/* ---------- Desktop: keep two-column detail layout ---------- */
 @media (min-width: 769px) {
   .product-detail {
     flex-wrap: nowrap;
@@ -1600,15 +2030,15 @@ textarea:focus-visible {
   }
 }
 
-/* Tablets and below */
+/* ---------- Tablets and below ---------- */
 @media (max-width: 768px) {
   :root {
     --sc-page-padding: clamp(0.85rem, 3vw, 1.25rem);
   }
 
+  /* Navbar */
   .navbar {
     padding-top: 0.8rem;
-    /* padding-bottom: 0.8rem; */
   }
 
   .logo {
@@ -1623,11 +2053,12 @@ textarea:focus-visible {
     gap: 0.35rem;
   }
 
+  /* Icon-only nav links */
   .nav-links a {
     width: 42px;
     min-height: 42px;
-    font-size: 0;
     gap: 0;
+    font-size: 0;
   }
 
   .nav-links a span {
@@ -1642,18 +2073,20 @@ textarea:focus-visible {
 
   .cart-badge {
     top: -4px;
-    right: -6px;
-    font-size: 0.6rem;
+    right: -4px;
+    min-width: 17px;
+    min-height: 17px;
     padding: 1px 5px;
-    min-width: 16px;
+    font-size: 0.65rem;
   }
 
+  /* Category tabs: horizontal scroll */
   .category-tabs {
-    gap: 0.5rem;
-    overflow-x: auto;
     flex-wrap: nowrap;
+    gap: 0.5rem;
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
+    overflow-x: auto;
     scrollbar-width: none;
   }
 
@@ -1668,36 +2101,32 @@ textarea:focus-visible {
     font-size: 0.88rem;
   }
 
+  /* Filter modal */
+  .filter-modal-content {
+    padding: 1.5rem;
+  }
+
+  .sticky-header-wrapper {
+    padding: 0.5rem 1rem;
+  }
+
+  /* Product grid */
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
   }
 
-  .product-card:hover {
-    transform: translateY(-3px);
-  }
-
-  .product-card h3 {
-    font-size: 1rem;
-  }
-
-  .product-card p {
-    font-size: 1.15rem;
-    margin-bottom: 0.9rem;
-  }
-
-  .cta-btn {
-    min-height: 44px;
-    font-size: 0.94rem;
-  }
-
+  /* Product detail: stack vertically */
   .product-detail {
     flex-direction: column;
     gap: 1.5rem;
   }
 
-
-  } 
+  /* In a column layout, `flex: 1 1 420px` would set a 420px *height*. */
+  .product-image-section,
+  .product-info-section {
+    flex: 0 0 auto;
+  }
 
   .product-info-section h1 {
     font-size: 1.9rem;
@@ -1707,6 +2136,13 @@ textarea:focus-visible {
     flex-direction: column;
   }
 
+  .title-share-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  /* Cart */
   .cart-item {
     align-items: flex-start;
     flex-wrap: wrap;
@@ -1737,20 +2173,17 @@ textarea:focus-visible {
     flex: 1 1 180px;
   }
 
-  .slide-overlay {
-    left: 5%;
-    bottom: 12%;
-  }
-
+  /* Modal */
   .modal-content {
     width: 100%;
     margin: 0;
   }
 
+  /* Footer */
   .footer-content {
     flex-direction: column;
-    text-align: center;
     padding: 1.5rem;
+    text-align: center;
   }
 
   .footer-socials {
@@ -1762,10 +2195,11 @@ textarea:focus-visible {
     height: 40px;
     font-size: 1.1rem;
   }
+}
 
-
-/* Phones */
+/* ---------- Phones ---------- */
 @media (max-width: 520px) {
+  /* Navbar */
   .navbar {
     gap: 0.5rem;
   }
@@ -1801,29 +2235,39 @@ textarea:focus-visible {
     font-size: 1.1rem;
   }
 
+  /* Home */
   .home-container {
     padding-top: 1.25rem;
     padding-bottom: 2rem;
   }
 
   .products-grid {
-    gap: 0.2rem;
+    gap: 0.75rem; /* was 0.2rem, which made cards touch */
   }
 
-  .product-card {
-    padding: 0.75rem;
-    border-radius: 14px;
-  }
-    
-  } 
-
-  .product-card h3 {
-    font-size: 0.92rem;
+  /* Product card */
+  .card-body {
+    gap: 0.5rem;
+    padding: 0.7rem 0.7rem 0.8rem;
   }
 
-  .product-card p {
-    font-size: 1.05rem;
-    margin-bottom: 0.7rem;
+  .card-title {
+    font-size: 0.9rem;
+  }
+
+  .card-regular-price {
+    font-size: 0.75rem;
+  }
+
+  .card-offer-price {
+    font-size: 0.95rem;
+  }
+
+  .discount-badge {
+    top: 8px;
+    left: 8px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.68rem;
   }
 
   .cta-btn {
@@ -1832,6 +2276,7 @@ textarea:focus-visible {
     font-size: 0.88rem;
   }
 
+  /* Product detail */
   .product-info-section h1 {
     font-size: 1.55rem;
   }
@@ -1844,35 +2289,7 @@ textarea:focus-visible {
     width: 58px;
   }
 
-  .slide {
-    height: 185px;
-  }
-
-  .slide-overlay {
-    left: 4%;
-    right: 4%;
-    bottom: 9%;
-    max-width: none;
-    padding: 0.55rem 0.75rem;
-  }
-
-  .slide-overlay h2 {
-    font-size: 1.05rem;
-  }
-
-  .slide-overlay p {
-    font-size: 0.78rem;
-  }
-
-  .slider-dots {
-    padding: 0.6rem;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-  }
-
+  /* Cart */
   .cart-item {
     gap: 0.85rem;
     padding: 0.8rem;
@@ -1895,6 +2312,7 @@ textarea:focus-visible {
     flex-basis: auto;
   }
 
+  /* Modal */
   .modal-overlay {
     align-items: flex-start;
     padding-top: max(0.75rem, env(safe-area-inset-top));
@@ -1903,17 +2321,17 @@ textarea:focus-visible {
 
   .modal-content {
     max-height: calc(100dvh - 1.5rem);
-    border-radius: 16px;
     padding: 1.15rem;
+    border-radius: 16px;
   }
 
   .modal-content form {
     gap: 0.8rem;
     margin: 1.1rem 0;
   }
+}
 
-
-/* Very small phones */
+/* ---------- Very small phones ---------- */
 @media (max-width: 320px) {
   .logo {
     font-size: 1.18rem;
@@ -1931,432 +2349,57 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
-
-  .product-card {
-    padding: 0.9rem;
-  }
-
-  .product-card h3 {
-    font-size: 1rem;
-  }
-
-  .product-card p {
-    font-size: 1.15rem;
-  }
 }
 
-/* --- HEADER TOP ROW & 3 DOTS --- */
-.header-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
+
+/* =========================================
+   PRODUCT DETAIL PRICE STYLING
+========================================= */
+
+.detail-regular-price {
+  color: #111111;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 8px;
 }
 
-.filter-menu-container {
-  position: relative;
-  margin-left: 1rem;
+.detail-regular-price del {
+  color: #111111;
+  text-decoration: line-through;
+  text-decoration-color: #dc3545;
+  text-decoration-thickness: 2px;
 }
 
-.filter-dots-btn {
-  background: none;
-  border: none;
-  font-size: 30px;
-  color: #333;
-  cursor: pointer;
-  padding: 0.5rem;
-  transition: color 0.3s;
-  display: flex;
-  align-items: center;
+.detail-offer-price {
+  color: #15803d;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
 }
 
-.filter-dots-btn:hover {
-  color: #fca311;
-}
+/* =========================================
+   LIVE SIZE STOCK MESSAGE
+========================================= */
 
-.filter-dropdown {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  display: flex;
-  flex-direction: column;
-  min-width: 150px;
-  overflow: hidden;
-  z-index: 1000;
-  margin-top: 0.5rem;
-}
-
-.filter-dropdown button {
-  background: none;
-  border: none;
-  padding: 12px 16px;
-  text-align: left;
-  font-size: 1rem;
+.stock-message {
+  margin-top: 12px;
+  font-size: 14px;
   font-weight: 600;
-  color: #333;
-  cursor: pointer;
-  transition: background 0.2s;
+  transition: color 0.2s ease;
 }
 
-.filter-dropdown button:hover {
-  background: #f4f4f4;
-  color: #fca311;
+.stock-message.in-stock {
+  color: #15803d;
 }
 
-/* --- CUTE MODALS --- */
-.filter-modal-overlay {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.4);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 10000;
-  padding: 1rem;
-}
-
-.filter-modal-content {
-  background: white;
-  padding: 2rem;
-  border-radius: 16px;
-  width: 100%;
-  max-width: 650px;
-  position: relative;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-  animation: popIn 0.3s ease;
-}
-
-@keyframes popIn {
-  from { transform: scale(0.9); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.modal-close-icon {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: none;
-  border: none;
-  font-size: 1.2rem;
-  cursor: pointer;
-  color: #888;
-  transition: color 0.2s;
-}
-
-.modal-close-icon:hover {
+.stock-message.out-of-stock {
   color: #dc3545;
 }
 
-.filter-modal-content h3 {
-  margin-bottom: 1.5rem;
-  font-size: 1.4rem;
-  color: #222;
-  text-align: center;
-}
-
-/* Price Modal Specific */
-.price-inputs {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-.price-filter-modal{
-  width: 100%;
-  
-}
-
-.price-inputs input {
-  flex: 1;
-  display: flex;
-  padding: 0.8rem;
-  width: 100%;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 1rem;
-  text-align: center;
-}
-
-.price-inputs span {
-  font-weight: 300;
-  color: #555;
-}
-
-.apply-filter-btn {
-  width: 100%;
-  padding: 0.8rem;
-  background: #fca311;
-  color: #222;
-  border: none;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-  margin-bottom: 0.5rem;
-  transition: background 0.2s;
-}
-
-.apply-filter-btn:hover {
-  background: #e09d00;
-}
-
-.clear-filter-btn {
-  width: 100%;
-  padding: 0.8rem;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.clear-filter-btn:hover {
-  background: #e0e0e0;
-}
-
-/* Brand Modal Specific */
-.brand-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-height: 300px;
-  overflow-y: auto;
-}
-
-.brand-option {
-  padding: 0.8rem 1rem;
-  background: #f9f9f9;
-  border: 2px solid transparent;
-  border-radius: 8px;
-  text-align: left;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #333;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.brand-option:hover {
-  background: #f0f0f0;
-}
-
-.brand-option.active {
-  background: #fff4e0;
-  border-color: #fca311;
-  color: #fca311;
-}
-
-/* --- MOBILE TWEAKS --- */
-@media (max-width: 768px) {
-  .sticky-header-wrapper {
-    padding: 0.5rem 1rem;
-  }
-  .filter-modal-content {
-    padding: 1.5rem;
-  }
-}
-/* --- UPDATED PRODUCT CARD & SHARE ICON --- */
-
-/* --- UPDATED PRODUCT CARD (NO FLICKER) --- */
-
-.product-card-wrapper {
-  position: relative;
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-  transition: box-shadow 0.3s ease; /* Removed transform transition */
-}
-
-/* Only change the shadow, do not move the box */
-.product-card-wrapper:hover {
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
-}
-
-.product-card-content {
-  /* padding: 1.5rem; */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  cursor: pointer;
-  border: var(--sc-accent) 1px solid;
-  border-radius: 16px;
-}
-
-.product-card-content button {
-  
-  border-radius: 0 0 var(--sc-radius-md) var(--sc-radius-md);
-}
-
-
-
-/* Share Icon Container */
-.card-share-container {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  z-index: 10;
-}
-
-.share-icon-btn {
-  background: #fdfcfc;
-  border: 1px solid #eee;
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #333;
-  cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
-}
-
-.share-icon-btn:hover {
-  background: #fca311;
-  color: #ffffff;
-  transform: scale(1.1);
-}
-
-/* Popup Overlay */
-.share-popup-overlay {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 10000;
-  padding: 1rem;
-}
-
-/* Popup Content */
-.share-popup-content {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 16px;
-  width: 100%;
-  max-width: 320px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-  text-align: center;
-  animation: popIn 0.2s ease;
-}
-
-@keyframes popIn {
-  from { transform: scale(0.95); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.share-popup-content h4 {
-  margin-bottom: 1.2rem;
-  color: #222;
-  font-size: 1.2rem;
-}
-
-.share-options {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.share-option {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
-  padding: 0.8rem;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: filter 0.2s;
-  color: white;
-}
-
-.share-option:hover {
-  filter: brightness(0.9);
-}
-
-.share-option.whatsapp { background: #25d366; }
-.share-option.facebook { background: #1877f2; }
-.share-option.messenger { background: #0084ff; }
-.share-option.copy { background: #333; color: white; }
-
-.share-close-btn {
-  margin-top: 1rem;
-  background: none;
-  border: none;
-  color: #777;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-  .title-share-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-}
-
-/* --- SIZE BOXES --- */
-.size-boxes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.size-box {
-  min-width: 56px;
-  min-height: 44px;
-  padding: 0.5rem 0.9rem;
-  border: 1.5px solid var(--sc-border);
-  border-radius: var(--sc-radius-sm);
-  background: var(--sc-surface);
-  color: var(--sc-text-dark);
-  cursor: pointer;
-  font-size: 1rem;
-  font-weight: 650;
-  transition: border-color var(--sc-transition-fast), background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast);
-}
-
-.size-box:hover {
-  border-color: var(--sc-accent);
-}
-
-.size-box:active {
-  transform: scale(0.95);
-}
-
-.size-box.selected {
-  background: var(--sc-text-dark);
-  border-color: var(--sc-text-dark);
-  color: #ffffff;
-}
-
-.selected-size-note {
-  margin-top: 0.6rem;
-  color: var(--sc-muted);
-  font-size: 0.9rem;
-}
-
-/* Show cart count badge on mobile too */
-.nav-links a .cart-badge {
-  display: inline-flex;
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  font-size: 0.65rem;
-  min-width: 17px;
-  min-height: 17px;
-  padding: 1px 5px;
-  line-height: 1;
+/* Disabled purchase buttons */
+.add-to-cart-detail:disabled,
+.order-now-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
 }

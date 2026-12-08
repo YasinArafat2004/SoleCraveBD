@@ -4,6 +4,7 @@ export const products = [
     name: "Mind 001 blue light", 
     image: "/images/products/mind-001-blue-light/img-1085.webp", 
     brand: "nike",
+    regularPrice: 3500,
     price: 3000, 
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43'],
@@ -17,7 +18,8 @@ export const products = [
     name: "New Balance 9060 black castlerock", 
     image: "/images/products/new-balance-9060-black-castlerock/img-0737.webp", 
     brand: "new balance",
-    price: 4500, 
+    regularPrice: 3500,
+    price: 3200, 
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
@@ -31,6 +33,7 @@ export const products = [
     name: "Nike SB Dunk Low TRD", 
     image: "/images/products/nike-sb-dunk-low-trd/img-0075.webp", 
     brand: "nike",
+    regularPrice: 3500,
     price: 3200, 
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -45,7 +48,8 @@ export const products = [
     name: "Adidas adizero evo sl-Black", 
     image: "/images/products/adidas-adizero-evo-sl-black/img-0062.webp", 
     brand: "adidas",
-    price: 3500, 
+    regularPrice: 3500,
+    price: 3200, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
@@ -59,6 +63,7 @@ export const products = [
     name: "Nike Zion", 
     image: "/images/products/nike-zion/img-9943.webp", 
     brand: "nike",
+    regularPrice: 3500,
     price: 3000, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -73,7 +78,8 @@ export const products = [
     name: "Adidas campus 00 grey", 
     image: "/images/products/adidas-campus-00-grey/img-7060.webp", 
     brand: "adidas",
-    price: 2500, 
+    regularPrice: 2800,
+    price: 2300, 
     category: "Woman",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
@@ -87,6 +93,7 @@ export const products = [
     name: "Air Force 1 triple white", 
     image: "/images/products/air-force-1-triple-white/img-7393.webp", 
     brand: "nike",
+    regularPrice: 3000,
     price: 2600, 
     category: "Woman",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
@@ -101,7 +108,8 @@ export const products = [
     name: "Jordan 1 mocha", 
     image: "/images/products/jordan-1-mocha/img-7695.webp", 
     brand: "nike",
-    price: 2300, 
+    regularPrice: 2400,
+    price: 1800, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
@@ -115,7 +123,8 @@ export const products = [
     name: "New Balance 9060 Grey Day", 
     image: "/images/products/new-balance-9060-grey-day/img-9916.webp", 
     brand:"new balance",
-    price: 3500, 
+    regularPrice: 3500,
+    price: 3200, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
@@ -130,7 +139,8 @@ export const products = [
     name: "travis scott Black Dark Grey", 
     image: "/images/products/travis-scott-black-dark-grey/img-2003.webp", 
     brand: "nike",
-    price: 2300, 
+    regularPrice: 2500,
+    price: 2100, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
@@ -143,7 +153,8 @@ export const products = [
     id: 11, 
     name: "campus black", 
     image: "/images/products/campus-black/img-7657.webp", 
-    price: 2500, 
+    regularPrice: 2800,
+    price: 2300, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
@@ -155,8 +166,9 @@ export const products = [
   { 
     id: 12, 
     name: "Nike J1 Guava Ice", 
-    image: "/images/products/nike-j1-guava-ice/img-7388.webp", 
-    price: 2400, 
+    image: "/images/products/nike-j1-guava-ice/img-7388.webp",
+    regularPrice: 2500, 
+    price: 1800, 
     category: "All",
     sizes: ['EU 40', 'EU 41'],
     images: [
@@ -170,6 +182,7 @@ export const products = [
     name: "Mind 001 off-white", 
     image: "/images/products/mind-001-off-white/img-0297.webp", 
     brand: "nike",
+    regularPrice: 3500,
     price: 3000, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -184,6 +197,7 @@ export const products = [
     name: "Adidas charcoal black",
     image: "/images/products/adidas-charcoal-black/img-20260926-133016-341.webp",
     brand: "adidas",
+    regularPrice: 3500,
     price: 2500,
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -198,6 +212,7 @@ export const products = [
     name: "Air Jordan 1 Retro Low OG SP",
     image: "/images/products/air-jordan-1-retro-low-og-sp/img-3300.webp",
     brand: "nike-jordan",
+    regularPrice: 3500,
     price: 3300,
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -210,6 +225,7 @@ export const products = [
   {
     id: 16,
     name: "Nike Pegasus 41",
+    regularPrice: 3500,
     image: "/images/products/nike-pegasus-41/img-3277.webp",
     brand: "nike",
     price: 2500,
@@ -226,7 +242,8 @@ export const products = [
     name: "Air Jordan 1 Milan",
     image: "/images/products/air-jordan-1-milan/img-20260926-131311-296.webp",
     brand: "nike-jordan",
-    price: 2300,
+    regularPrice: 2500,
+    price: 2100,
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
@@ -254,7 +271,8 @@ export const products = [
     name: "new balance 9060 Triple Black",
     image: "/images/products/new-balance-9060-triple-black/img-9932.webp",
     brand: "new balance",
-    price: 3500,
+    regularPrice: 3500,
+    price: 3200,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
@@ -268,6 +286,7 @@ export const products = [
     name: "Nike Air Force 1 Fossil",
     image: "/images/products/nike-air-force-1-fossil/img-3074.webp",
     brand: "nike-air-force-1",
+    regularPrice: 3500,
     price: 3200,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -282,6 +301,7 @@ export const products = [
     name: "Nike Air Force 1  x The North Face x Stüssy",
     image: "/images/products/nike-air-force-1-x-the-north-face-x-st-ssy/img-3219.webp",
     brand: "nike-air-force-1",
+    regularPrice: 3500,
     price: 3200,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -296,6 +316,7 @@ export const products = [
     name: "Air Jordan 1 Low",
     image: "/images/products/air-jordan-1-low/img-7548.webp",
     brand: "nike-jordan",
+    regularPrice: 3500,
     price: 2300,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -308,6 +329,7 @@ export const products = [
     name: "Adidas samba maroon",
     image: "/images/products/adidas-samba-maroon/img-3317.webp",
     brand: "adidas",
+    regularPrice: 2300,
     price: 1900,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -322,6 +344,7 @@ export const products = [
     name: "Adidas samba OG",
     image: "/images/products/adidas-samba-og/img-7092.webp",
     brand: "adidas",
+    regularPrice: 2300,
     price: 1900,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -335,6 +358,7 @@ export const products = [
     name: "jordan 1 paris",
     image: "/images/products/jordan-1-paris/img-7093.webp",
     brand: "nike-jordan",
+    regularPrice: 3500,
     price: 2000,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -345,6 +369,7 @@ export const products = [
     name: "jordan 1 low green",
     image: "/images/products/jordan-1-low-green/img-7073.webp",
     brand: "nike-jordan",
+    regularPrice: 3500,
     price: 2000,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
@@ -353,11 +378,112 @@ export const products = [
   {
     id: 27,
     name: "Fear_of_God 1 Black",
-    image: "/images/products/fear-of-god/fear-of-god-1-6d699e.webp",
     brand: "adidas",
+    regularPrice: 3500,
     price: 3000,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+    image: "/images/products/fear-of-god/fear-of-god-1-8a7d47.webp",
+    images: [
+      "/images/products/fear-of-god/fear-of-god-2-44c734.webp",
+      "/images/products/fear-of-god/fear-of-god-3-a5a51e.webp"
+    ]
     
   },
+  {
+    id: 28,
+    name: "tiger mexico 66",
+    brand :"onitsuka tiger",
+    regularPrice: 3200,
+    price: 2800,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+    image: "/images/products/tiger-mexico-66/tiger-mexico-66-1-bbf053.webp",
+    images: [
+      "/images/products/tiger-mexico-66/tiger-mexico-66-2-486492.webp",
+      "/images/products/tiger-mexico-66/tiger-mexico-66-3-a9fef0.webp",
+      "/images/products/tiger-mexico-66/tiger-mexico-66-4-2418e3.webp"
+    ]
+
+  },
+  {
+    id: 29,
+  name: "adidas zyrion pro",
+    brand: "adidas",
+    regularPrice: 3900,
+    price: 3200,
+    category: "All",
+    image: "/images/products/adidas-zyrion-pro/adidas-zyrion-pro-1-d2a281.webp",
+    images: [
+      "/images/products/adidas-zyrion-pro/adidas-zyrion-pro-2-55f4c3.webp",
+      "/images/products/adidas-zyrion-pro/adidas-zyrion-pro-3-937357.webp",
+      "/images/products/adidas-zyrion-pro/adidas-zyrion-pro-4-828c09.webp"
+    ]
+
+
+  },
+  {
+    id: 30,
+  name: "New Balance 9060 chocolate",
+    brand: "new balance",
+    regularPrice: 6500,
+    price: 5500,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44','eu 45'],
+    image: "/images/products/new-balance-chocolate/new-balance-chocolate-1-d40dbd.webp",
+    images: [
+      "/images/products/new-balance-chocolate/new-balance-chocolate-2-a262b2.webp",
+      "/images/products/new-balance-chocolate/new-balance-chocolate-3-e6c7e1.webp",
+      "/images/products/new-balance-chocolate/new-balance-chocolate-4-eac0f2.webp"
+    ]
+  },
+  {
+    id: 31,
+  name: "jordan 1 violet mist",
+    brand: "nike-jordan",
+    regularPrice: 5500,
+    price: 4000,
+    category: "woman",
+    sizes: ['EU 36', 'EU 37', 'EU 38', 'EU 39', 'EU 40', 'EU 41', 'EU 42', 'EU 43'],
+    image: "/images/products/jordan-1-violate-mist/jordan-1-violate-mist-1-ae2322.webp",
+    images: [
+      "/images/products/jordan-1-violate-mist/jordan-1-violate-mist-2-76599e.webp",
+      "/images/products/jordan-1-violate-mist/jordan-1-violate-mist-3-700070.webp",
+      "/images/products/jordan-1-violate-mist/jordan-1-violate-mist-4-bd16c7.webp"
+    ]
+
+  },
+  {
+    id: 32,
+  name:"new balance 9060 violet",
+    brand: "new balance",
+    regularPrice: 6500,
+    price: 4500,
+    category: "woman",
+    sizes: ['EU 36', 'EU 37', 'EU 38', 'EU 39', 'EU 40', 'EU 41', 'EU 42', 'EU 43'],
+     image: "/images/products/new-balance-violate/new-balance-violate-1-e688d9.webp",
+    images: [
+      "/images/products/new-balance-violate/new-balance-violate-2-6739c6.webp",
+      "/images/products/new-balance-violate/new-balance-violate-3-6fbd4c.webp",
+      "/images/products/new-balance-violate/new-balance-violate-4-964c65.webp"
+    ]
+
+  },
+  {
+    id: 33,
+  name:"puma red",
+    brand: "puma",
+    regularPrice: 3500,
+    price: 2200,
+    category: "All",
+    sizes: ['EU 36', 'EU 37', 'EU 38', 'EU 39', 'EU 40', 'EU 41', 'EU 42', 'EU 43','EU 44'],
+    image: "/images/products/puma-red/puma-red-1-58a30f.webp",
+    images: [
+      "/images/products/puma-red/puma-red-2-a6233f.webp",
+      "/images/products/puma-red/puma-red-3-6b68bf.webp",
+      "/images/products/puma-red/puma-red-4-e6c0dd.webp"
+    ]
+
+
+  }
 ];

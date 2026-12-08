@@ -1,17 +1,18 @@
+
 import { thumb } from '../utils/img';
-// src/components/About.jsx
 import { useParams, useNavigate } from 'react-router-dom';
 import { products } from '../data';
 import { useState } from 'react';
 import { useCart } from './CartContext';
 import OrderModal from './OrderModal';
 import { SHOE_SIZES } from '../constants';
-import ShareButton from './ShareButton'; // <-- Import the new component
+import ShareButton from './ShareButton';
 
 const About = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
+
   const product = products.find((p) => p.id === parseInt(id, 10));
 
   const [selectedSize, setSelectedSize] = useState('');
@@ -22,17 +23,44 @@ const About = () => {
     return (
       <div className="product-not-found">
         <p>Product not found.</p>
-        <button className="continue-shopping-btn" onClick={() => navigate('/')}>
+        <button
+          className="continue-shopping-btn"
+          onClick={() => navigate('/')}
+        >
           Back to Shop
         </button>
       </div>
     );
   }
 
-  const availableSizes =
+  // Product-specific available sizes
+  const stockSizes =
     Array.isArray(product.sizes) && product.sizes.length > 0
       ? product.sizes
-      : SHOE_SIZES;
+      : null;
+
+  // Display all standard sizes, including unavailable ones
+  const allSizes = Array.from(
+    new Set([...SHOE_SIZES, ...(stockSizes || [])])
+  );
+
+  const isInStock = (size) =>
+    stockSizes ? stockSizes.includes(size) : true;
+
+  const selectedInStock =
+    selectedSize !== '' && isInStock(selectedSize);
+
+  const selectedOutOfStock =
+    selectedSize !== '' && !isInStock(selectedSize);
+
+  // Read prices directly from product data
+  const regularPrice = Number(product.regularPrice);
+  const currentPrice = Number(product.price);
+
+  const hasDiscount =
+    Number.isFinite(regularPrice) &&
+    Number.isFinite(currentPrice) &&
+    regularPrice > currentPrice;
 
   const uniqueImages = Array.from(
     new Set([product.image, ...(product.images || [])].filter(Boolean))
@@ -43,6 +71,9 @@ const About = () => {
       alert('Please select a size first.');
       return;
     }
+
+    if (!isInStock(selectedSize)) return;
+
     addToCart(product, selectedSize);
     alert(`Added ${product.name} (Size: ${selectedSize}) to cart!`);
   };
@@ -52,6 +83,9 @@ const About = () => {
       alert('Please select a size first.');
       return;
     }
+
+    if (!isInStock(selectedSize)) return;
+
     setShowOrderForm(true);
   };
 
@@ -71,7 +105,12 @@ Phone: ${phone}`;
 
       <div className="product-detail">
         <div className="product-image-section">
-          <img src={selectedImage} alt={product.name} className="detail-image" />
+          <img
+            src={selectedImage}
+            alt={product.name}
+            className="detail-image"
+          />
+
           {uniqueImages.length > 1 && (
             <div className="thumbnail-row">
               {uniqueImages.map((img, idx) => (
@@ -80,7 +119,9 @@ Phone: ${phone}`;
                   src={thumb(img)}
                   alt={`${product.name} view ${idx + 1}`}
                   loading="lazy"
-                  className={`thumbnail ${selectedImage === img ? 'active-thumbnail' : ''}`}
+                  className={`thumbnail ${
+                    selectedImage === img ? 'active-thumbnail' : ''
+                  }`}
                   onClick={() => setSelectedImage(img)}
                 />
               ))}
@@ -89,39 +130,84 @@ Phone: ${phone}`;
         </div>
 
         <div className="product-info-section">
-          {/* Added the share button next to the title */}
           <div className="title-share-row">
             <h1>{product.name}</h1>
             <ShareButton product={product} />
           </div>
 
-          <p className="product-price">{product.price} ট</p>
-          <p className="product-category">Category: {product.category}</p>
+          {/* Product prices */}
+          <div className="price-block">
+            {hasDiscount && (
+              <p className="detail-regular-price">
+                Regular Price:{' '}
+                <del>{product.regularPrice} ট</del>
+              </p>
+            )}
 
+            <p className="detail-offer-price">
+              {hasDiscount ? 'Offer Price' : 'Price'}: {product.price} ট
+            </p>
+          </div>
+
+          <p className="product-category">
+            Category: {product.category}
+          </p>
+
+          {/* Shoe size selection */}
           <div className="size-selector">
             <label>Sizes:</label>
-            <div className="size-boxes" role="radiogroup" aria-label="Select size">
-              {availableSizes.map((size) => (
+
+            <div
+              className="size-boxes"
+              role="radiogroup"
+              aria-label="Select size"
+            >
+              {allSizes.map((size) => (
                 <button
                   key={size}
                   type="button"
                   role="radio"
                   aria-checked={selectedSize === size}
-                  className={`size-box ${selectedSize === size ? 'selected' : ''}`}
+                  className={`size-box ${
+                    selectedSize === size ? 'selected' : ''
+                  } ${!isInStock(size) ? 'unavailable' : ''}`}
                   onClick={() => setSelectedSize(size)}
                 >
                   {size.replace('EU ', '')}
                 </button>
               ))}
             </div>
-            {selectedSize && <p className="selected-size-note">Selected: {selectedSize}</p>}
+
+            {/* Live stock availability message */}
+            {selectedSize && (
+              <p
+                className={`stock-message ${
+                  selectedInStock ? 'in-stock' : 'out-of-stock'
+                }`}
+                aria-live="polite"
+              >
+                {selectedInStock
+                  ? 'This size is available in stock'
+                  : 'This size is out of stock'}
+              </p>
+            )}
           </div>
 
+          {/* Action buttons */}
           <div className="action-buttons">
-            <button className="add-to-cart-detail" onClick={handleAddToCart}>
+            <button
+              className="add-to-cart-detail"
+              onClick={handleAddToCart}
+              disabled={!selectedSize || selectedOutOfStock}
+            >
               Add to Cart
             </button>
-            <button className="order-now-btn" onClick={handleOrderNow}>
+
+            <button
+              className="order-now-btn"
+              onClick={handleOrderNow}
+              disabled={!selectedSize || selectedOutOfStock}
+            >
               Order Now
             </button>
           </div>
@@ -135,13 +221,18 @@ Phone: ${phone}`;
           summary={
             <>
               <h4>Order Summary</h4>
+
               <p>
                 <strong>Product:</strong> {product.name}
               </p>
+
               <p>
                 <strong>Size:</strong> {selectedSize}
               </p>
-              <p className="total-preview">Total: {product.price} ট</p>
+
+              <p className="total-preview">
+                Total: {product.price} ট
+              </p>
             </>
           }
         />

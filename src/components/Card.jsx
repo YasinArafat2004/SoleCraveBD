@@ -7,26 +7,44 @@ const Card = ({ product }) => {
   const navigate = useNavigate();
   const goToProduct = () => navigate(`/product/${product.id}`);
 
+  const regular = Number(product.regularPrice);
+  const price = Number(product.price);
+  const hasDiscount = regular > price;
+  const discountPercent = hasDiscount
+    ? Math.round(((regular - price) / regular) * 100)
+    : 0;
+
   return (
-    // Notice the class name changed to 'product-card-wrapper' (make sure CSS matches)
     <div className="product-card-wrapper">
       <div className="card-share-container">
         <ShareButton product={product} />
       </div>
 
       <div className="product-card-content" onClick={goToProduct}>
-        <img src={thumb(product.image)} alt={product.name} className="product-image" loading="lazy" />
-        <h3>{product.name}</h3>
-        <p>{product.price} ৳</p>
-        <button 
-          className="cta-btn" 
-          onClick={(e) => {
-            e.stopPropagation();
-            goToProduct();
-          }}
-        >
-          Order Now
-        </button>
+        <div className="card-image-wrap">
+          {hasDiscount && <span className="discount-badge">-{discountPercent}%</span>}
+          <img
+            src={thumb(product.image)}
+            alt={product.name}
+            className="product-image"
+            loading="lazy"
+          />
+        </div>
+
+        <div className="card-body">
+          <h3 className="card-title">{product.name}</h3>
+
+          <div className="card-price-block">
+            {hasDiscount && (
+              <span className="card-regular-price">
+                <del>Regular Price: {product.regularPrice} ৳</del>
+              </span>
+            )}
+            <span className="card-offer-price">
+              {hasDiscount ? 'Offer Price' : 'Price'}: {product.price} ৳
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   );
