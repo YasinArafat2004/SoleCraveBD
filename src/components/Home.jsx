@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useLayoutEffect } from 'react';
 import { products } from '../data';
 import Card from './Card';
 import { FaEllipsisH, FaTimes } from 'react-icons/fa';
@@ -8,6 +8,26 @@ import { Autoplay, Pagination, EffectCoverflow } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-coverflow';
+
+const shuffleArray = (arr) => {
+  const shuffled = [...arr];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
+
+// Lives outside the component: kept when navigating between pages,
+// reset when the page is reloaded.
+const homeCache = {
+  order: null,
+  category: 'All',
+  minPrice: '',
+  maxPrice: '',
+  brand: 'All',
+  scrollY: 0,
+};
 
 const OfferSlider = () => {
   const slides = [
@@ -76,42 +96,56 @@ const OfferSlider = () => {
 };
 
 function Home({ searchTerm, isNavVisible, navbarHeight }) {
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [randomProducts, setRandomProducts] = useState([]);
-  const [minPrice, setMinPrice] = useState('');
-  const [maxPrice, setMaxPrice] = useState('');
-  const [selectedBrand, setSelectedBrand] = useState('All');
+  const [activeCategory, setActiveCategory] = useState(homeCache.category);
+  const [minPrice, setMinPrice] = useState(homeCache.minPrice);
+  const [maxPrice, setMaxPrice] = useState(homeCache.maxPrice);
+  const [selectedBrand, setSelectedBrand] = useState(homeCache.brand);
   const [showMenu, setShowMenu] = useState(false);
   const [activeModal, setActiveModal] = useState(null);
 
+  // Shuffle only once per page load (not when coming back from a product page)
+  if (!homeCache.order) {
+    homeCache.order = shuffleArray(products);
+  }
+  const randomProducts = homeCache.order;
+
+  // Keep filters in the cache
   useEffect(() => {
-    const shuffleArray = (arr) => {
-      const shuffled = [...arr];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      return shuffled;
+    homeCache.category = activeCategory;
+    homeCache.minPrice = minPrice;
+    homeCache.maxPrice = maxPrice;
+    homeCache.brand = selectedBrand;
+  }, [activeCategory, minPrice, maxPrice, selectedBrand]);
+
+  // Restore scroll position when coming back
+  useLayoutEffect(() => {
+    window.scrollTo(0, homeCache.scrollY);
+  }, []);
+
+  // Continuously remember the scroll position while on Home
+  useEffect(() => {
+    const onScroll = () => {
+      homeCache.scrollY = window.scrollY;
     };
-    setRandomProducts(shuffleArray(products));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const availableBrands = ['All', ...new Set(products.map(p => p.brand).filter(Boolean))];
 
-  // --- UPDATED FILTER LOGIC ---
   const filteredProducts = randomProducts.filter((product) => {
     const productCategory = product.category ? product.category.toLowerCase() : '';
     const currentCategory = activeCategory.toLowerCase();
-    
-    // NEW LOGIC: Show if user clicked 'All', OR if the product itself is 'All', OR if they match.
-    const categoryMatch = 
-      currentCategory === 'all' || 
-      productCategory === 'all' || 
+
+    // Show if user clicked 'All', OR if the product itself is 'All', OR if they match.
+    const categoryMatch =
+      currentCategory === 'all' ||
+      productCategory === 'all' ||
       productCategory === currentCategory;
 
     const searchMatch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
     const brandMatch = selectedBrand === 'All' || product.brand === selectedBrand;
-    
+
     const price = product.price;
     const min = minPrice === '' ? 0 : Number(minPrice);
     const max = maxPrice === '' ? Infinity : Number(maxPrice);

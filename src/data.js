@@ -126,7 +126,7 @@ export const products = [
     regularPrice: 3500,
     price: 3200, 
     category: "Man",
-    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44','EU 45'],
     images: [
       "/images/products/new-balance-9060-grey-day/img-9919.webp",
       "/images/products/new-balance-9060-grey-day/img-9917.webp",
@@ -485,5 +485,36 @@ export const products = [
     ]
 
 
+  },
+  {
+    id: 34,
+  name:"New balance fuel cell rebel v5",
+    brand: "new balance",
+    regularPrice: 3500,
+    price: 2900,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43','EU 44'],
+    image: "/images/products/nb-fuel-cell-rebel-5v/nb-fuel-cell-rebel-5v-1-fe7035.webp",
+    images: [
+      "/images/products/nb-fuel-cell-rebel-5v/nb-fuel-cell-rebel-5v-2-8f8511.webp",
+      "/images/products/nb-fuel-cell-rebel-5v/nb-fuel-cell-rebel-5v-3-c1e2b8.webp",
+      "/images/products/nb-fuel-cell-rebel-5v/nb-fuel-cell-rebel-5v-4-5c0fec.webp"
+    ]
+  },
+  {
+    id: 35,
+  name:"Adizero evo SL 2",
+    brand: "adidas",
+    regularPrice: 3500,
+    price: 3000,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43','EU 44'],
+    image: "/images/products/adizero-evo-sl-2/adizero-evo-sl-2-1-e76f30.webp",
+    images: [
+      "/images/products/adizero-evo-sl-2/adizero-evo-sl-2-2-48e964.webp",
+      "/images/products/adizero-evo-sl-2/adizero-evo-sl-2-3-5116c7.webp",
+      "/images/products/adizero-evo-sl-2/adizero-evo-sl-2-4-68e90a.webp"
+    ]
   }
+  
 ];
