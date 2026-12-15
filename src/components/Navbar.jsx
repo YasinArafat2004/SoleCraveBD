@@ -3,6 +3,7 @@ import { forwardRef, useState } from 'react';
 import { FaSearch, FaShoppingCart, FaHome } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { useCart } from './CartContext';
+import './Navbar.css';
 
 const Navbar = forwardRef(({ isVisible, searchTerm, setSearchTerm }, ref) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);

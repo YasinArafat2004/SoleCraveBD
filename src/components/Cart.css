@@ -1,0 +1,273 @@
+/* =========================================================
+   CART PAGE  (components/Cart.jsx)
+   NOTE: `.continue-shopping-btn` is also used by About.jsx. The order
+   modal opened from the cart is styled in OrderModal.css.
+   ========================================================= */
+
+
+.cart-container {
+  width: min(100%, 950px);
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) var(--sc-page-padding);
+  flex: 1;
+  text-align: center;
+}
+
+.cart-container h1 {
+  margin-bottom: 0.75rem;
+  color: var(--sc-text-dark);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.cart-container p {
+  color: var(--sc-muted);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: 1rem;
+
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-md);
+  box-shadow: var(--sc-shadow-sm);
+
+  transition: box-shadow var(--sc-transition-fast);
+}
+
+.cart-item:hover {
+  box-shadow: var(--sc-shadow-md);
+}
+
+.cart-item-image {
+  display: block;
+  flex: 0 0 auto;
+  width: 80px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center;
+
+  background: #f8f8f8;
+  border-radius: var(--sc-radius-sm);
+}
+
+.cart-item-details {
+  flex: 1 1 180px;
+  min-width: 0;
+  text-align: left;
+}
+
+.cart-item-details h3 {
+  margin-bottom: 0.25rem;
+  color: var(--sc-text-dark);
+  overflow-wrap: anywhere;
+}
+
+.cart-item-total {
+  color: var(--sc-accent-dark);
+  font-weight: 800;
+}
+
+.quantity-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 0.4rem 0;
+}
+
+.quantity-stepper button {
+  width: 32px;
+  height: 32px;
+
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 50%;
+  color: var(--sc-text);
+  cursor: pointer;
+
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1;
+
+  transition: border-color var(--sc-transition-fast), color var(--sc-transition-fast), background-color var(--sc-transition-fast), transform var(--sc-transition-fast);
+}
+
+.quantity-stepper button:hover {
+  border-color: var(--sc-accent);
+  color: var(--sc-accent-dark);
+  background: var(--sc-accent-soft);
+}
+
+.quantity-stepper button:active {
+  transform: scale(0.9);
+}
+
+.quantity-stepper span {
+  min-width: 1.5rem;
+  color: var(--sc-text-dark);
+  text-align: center;
+  font-weight: 700;
+}
+
+.remove-item-btn {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0.5rem 0.9rem;
+
+  background: var(--sc-danger);
+  border: 0;
+  border-radius: var(--sc-radius-sm);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+
+  transition: background-color var(--sc-transition-fast), transform var(--sc-transition-fast);
+}
+
+.remove-item-btn:hover {
+  background: var(--sc-danger-dark);
+}
+
+.remove-item-btn:active {
+  transform: scale(0.96);
+}
+
+.cart-summary {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  text-align: right;
+
+  /* Was `background: black`, which made the muted text unreadable. */
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-md);
+  box-shadow: var(--sc-shadow-sm);
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.clear-cart-btn,
+.order-cart-btn,
+.continue-shopping-btn {
+  min-height: 44px;
+  padding: 0.7rem 1.2rem;
+
+  border: 0;
+  border-radius: var(--sc-radius-sm);
+  cursor: pointer;
+  font-weight: 750;
+
+  transition: background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
+}
+
+.clear-cart-btn:active,
+.order-cart-btn:active,
+.continue-shopping-btn:active {
+  transform: scale(0.97);
+}
+
+.clear-cart-btn {
+  background: var(--sc-muted);
+  color: #fff;
+}
+
+.clear-cart-btn:hover {
+  background: #52525b;
+}
+
+.order-cart-btn,
+.continue-shopping-btn {
+  background: var(--sc-accent);
+  color: var(--sc-text-dark);
+}
+
+.order-cart-btn:hover,
+.continue-shopping-btn:hover {
+  background: var(--sc-accent-dark);
+  color: #fff;
+  box-shadow: 0 7px 16px rgba(217, 119, 6, 0.2);
+}
+
+.continue-shopping-btn {
+  margin-top: 1rem;
+}
+
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .cart-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .cart-item-details {
+    flex: 1 1 calc(100% - 100px);
+  }
+
+  .quantity-stepper {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .remove-item-btn {
+    width: 100%;
+  }
+
+  .cart-summary {
+    text-align: center;
+  }
+
+  .cart-actions {
+    justify-content: center;
+  }
+
+  .cart-actions > button {
+    flex: 1 1 180px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cart-item {
+    gap: 0.85rem;
+    padding: 0.8rem;
+  }
+
+  .cart-item-image {
+    width: 68px;
+  }
+
+  .cart-item-details {
+    flex-basis: calc(100% - 84px);
+  }
+
+  .cart-actions {
+    flex-direction: column;
+  }
+
+  .cart-actions > button {
+    width: 100%;
+    flex-basis: auto;
+  }
+}

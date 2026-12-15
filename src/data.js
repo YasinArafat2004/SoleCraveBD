@@ -18,8 +18,8 @@ export const products = [
     name: "New Balance 9060 black castlerock", 
     image: "/images/products/new-balance-9060-black-castlerock/img-0737.webp", 
     brand: "new balance",
-    regularPrice: 3800,
-    price: 3200, 
+    regularPrice: 6800,
+    price: 5500, 
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
@@ -257,8 +257,8 @@ export const products = [
     name: "new balance 9060 Bodega",
     image: "/images/products/new-balance-9060-bodega/img-9896.webp",
     brand: "new balance",
-    regularPrice: 5500,
-    price: 4500,
+    regularPrice: 6800,
+    price: 5500,
     category: "All",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [

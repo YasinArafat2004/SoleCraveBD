@@ -1,3 +1,4 @@
+import './LoadingScreen.css';
 // src/components/LoadingScreen.jsx
 const LoadingScreen = ({ isFading }) => {
   return (

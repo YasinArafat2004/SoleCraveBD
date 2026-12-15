@@ -1,7 +1,7 @@
 import { thumb } from '../utils/img';
-// src/components/Card.jsx
 import { useNavigate } from 'react-router-dom';
 import ShareButton from './ShareButton';
+import './Card.css';
 
 const Card = ({ product }) => {
   const navigate = useNavigate();

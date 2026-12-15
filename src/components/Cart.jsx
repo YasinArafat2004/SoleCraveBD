@@ -1,9 +1,9 @@
 import { thumb } from '../utils/img';
-// src/components/Cart.jsx
 import { useState } from 'react';
 import { useCart } from './CartContext';
 import { useNavigate } from 'react-router-dom';
 import OrderModal from './OrderModal';
+import './Cart.css';
 
 const Cart = () => {
   const { cart, removeFromCart, updateQuantity, clearCart, getTotal, getTotalItems } = useCart();

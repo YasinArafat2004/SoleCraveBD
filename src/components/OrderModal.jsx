@@ -1,6 +1,7 @@
 // src/components/OrderModal.jsx
 import { useState } from 'react';
 import { buildWhatsAppOrderUrl } from '../constants';
+import './OrderModal.css';
 
 const OrderModal = ({ summary, buildMessage, onClose }) => {
   const [formData, setFormData] = useState({ name: '', address: '', phone: '' });

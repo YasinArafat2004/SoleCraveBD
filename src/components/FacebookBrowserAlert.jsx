@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import './FacebookBrowserAlert.css';
 
 const FacebookBrowserAlert = () => {
   const [isFacebookBrowser, setIsFacebookBrowser] = useState(false);

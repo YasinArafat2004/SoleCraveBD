@@ -1,0 +1,199 @@
+/* =========================================================
+   ORDER MODAL  (components/OrderModal.jsx)
+   Used by both the Cart page and the Product detail page.
+   ========================================================= */
+
+
+/* ---- Animations ---- */
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+  overflow-y: auto;
+
+  background: rgba(0, 0, 0, 0.58);
+  animation: overlayIn 0.2s ease;
+}
+
+.modal-content {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: min(90vh, 850px);
+  max-height: min(90dvh, 850px);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-lg);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-content h2 {
+  margin-bottom: 0.9rem;
+  color: var(--sc-text-dark);
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.modal-content p {
+  margin: 0.3rem 0;
+  overflow-wrap: anywhere;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 1.4rem 0;
+}
+
+.modal-content label {
+  margin-bottom: -0.45rem;
+  color: var(--sc-text-dark);
+  text-align: left;
+  font-weight: 700;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.85rem;
+
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-sm);
+  outline: none;
+  color: var(--sc-text-dark);
+  font-size: 1rem;
+
+  transition: border-color var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
+}
+
+.modal-content input::placeholder,
+.modal-content textarea::placeholder {
+  color: #a1a1aa;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+  border-color: var(--sc-accent);
+  box-shadow: 0 0 0 3px var(--sc-accent-soft);
+}
+
+.modal-content textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.order-summary-preview {
+  padding: 1rem;
+  text-align: left;
+  background: var(--sc-bg);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-sm);
+}
+
+.order-summary-preview h4 {
+  margin-bottom: 0.5rem;
+  color: var(--sc-text-dark);
+}
+
+.total-preview {
+  margin-top: 0.5rem;
+  color: var(--sc-accent-dark);
+  font-weight: 800;
+}
+
+.order-submit-btn,
+.modal-close-btn {
+  min-height: 46px;
+  border: 0;
+  border-radius: var(--sc-radius-sm);
+  cursor: pointer;
+  font-weight: 750;
+
+  transition: background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
+}
+
+.order-submit-btn:active,
+.modal-close-btn:active {
+  transform: scale(0.98);
+}
+
+.order-submit-btn {
+  padding: 0.8rem;
+  background: var(--sc-success);
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.order-submit-btn:hover {
+  background: var(--sc-success-dark);
+  box-shadow: 0 7px 16px rgba(21, 128, 61, 0.16);
+}
+
+.modal-close-btn {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: var(--sc-danger);
+  color: #fff;
+}
+
+.modal-close-btn:hover {
+  background: var(--sc-danger-dark);
+}
+
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .modal-overlay {
+    align-items: flex-start;
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .modal-content {
+    max-height: calc(100dvh - 1.5rem);
+    padding: 1.15rem;
+    border-radius: 16px;
+  }
+
+  .modal-content form {
+    gap: 0.8rem;
+    margin: 1.1rem 0;
+  }
+}

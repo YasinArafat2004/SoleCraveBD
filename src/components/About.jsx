@@ -7,6 +7,7 @@ import { useCart } from './CartContext';
 import OrderModal from './OrderModal';
 import { SHOE_SIZES } from '../constants';
 import ShareButton from './ShareButton';
+import './About.css';
 
 const About = () => {
   const { id } = useParams();

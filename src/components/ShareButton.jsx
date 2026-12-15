@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom'; // <-- IMPORT THIS
 import { FaShareAlt, FaWhatsapp, FaFacebookF, FaLink, FaCheck } from 'react-icons/fa';
 import { SiMessenger } from 'react-icons/si';
+import './ShareButton.css';
 
 const ShareButton = ({ product }) => {
   const [showPopup, setShowPopup] = useState(false);

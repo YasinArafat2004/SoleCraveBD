@@ -8,6 +8,7 @@ import { Autoplay, Pagination, EffectCoverflow } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-coverflow';
+import './Home.css';
 
 const shuffleArray = (arr) => {
   const shuffled = [...arr];

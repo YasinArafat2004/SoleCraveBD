@@ -1,0 +1,396 @@
+/* =========================================================
+   PRODUCT DETAIL PAGE  (components/About.jsx)
+   Image gallery, product info, size picker, add-to-cart / order buttons.
+   NOTE: `.continue-shopping-btn` (used in the 'not found' state) is
+   defined in Cart.css. The order modal is in OrderModal.css.
+   ========================================================= */
+
+
+.about-container {
+  width: 100%;
+  margin: 0;
+  padding: clamp(1.25rem, 4vw, 2rem) var(--sc-page-padding);
+  flex: 1;
+  text-align: left;
+}
+
+.back-arrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  min-height: 42px;
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  padding: 0.35rem 0;
+
+  border: 0;
+  background: transparent;
+  color: var(--sc-text);
+  cursor: pointer;
+
+  font-size: 1rem;
+  font-weight: 650;
+
+  transition: color var(--sc-transition-fast), transform var(--sc-transition-fast);
+}
+
+.back-arrow:hover {
+  color: var(--sc-accent-dark);
+  transform: translateX(-3px);
+}
+
+.product-detail {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: clamp(2rem, 5vw, 4rem);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---- Images ---- */
+
+.product-image-section {
+  flex: 1 1 420px;
+  width: 100%;
+  max-width: 550px;
+  min-width: 0;
+}
+
+.detail-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center;
+
+  background: #f8f8f8;
+  border-radius: var(--sc-radius-md);
+  box-shadow: var(--sc-shadow-md);
+
+  transition: transform var(--sc-transition), box-shadow var(--sc-transition);
+}
+
+.detail-image:hover {
+  transform: scale(1.012);
+  box-shadow: var(--sc-shadow-lg);
+}
+
+.thumbnail-row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.thumbnail {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(58px, 7vw, 82px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+
+  object-fit: contain;
+  object-position: center;
+
+  background: #f8f8f8;
+  border: 3px solid transparent;
+  border-radius: var(--sc-radius-sm);
+  cursor: pointer;
+
+  transition: border-color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
+}
+
+.thumbnail:hover {
+  border-color: var(--sc-accent);
+  transform: translateY(-2px);
+}
+
+.thumbnail.active-thumbnail {
+  border-color: var(--sc-accent);
+  box-shadow: 0 0 0 3px var(--sc-accent-soft);
+  transform: translateY(-2px);
+}
+
+/* ---- Info ---- */
+
+.product-info-section {
+  flex: 1 1 320px;
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+.product-info-section h1 {
+  margin-bottom: 0.6rem;
+  color: var(--sc-text-dark);
+  font-size: clamp(1.75rem, 4vw, 2.7rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.product-price {
+  margin: 0.8rem 0;
+  color: var(--sc-accent-dark);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.product-category {
+  margin-bottom: 1.5rem;
+  color: var(--sc-muted);
+  font-size: 0.98rem;
+}
+
+/* ---- Size selector ---- */
+
+.size-selector {
+  margin: 1.5rem 0;
+}
+
+.size-selector label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--sc-text-dark);
+  font-weight: 700;
+}
+
+.size-selector select {
+  width: min(100%, 220px);
+  min-height: 46px;
+  padding: 0.6rem 2.4rem 0.6rem 0.9rem;
+
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-sm);
+  outline: none;
+  color: var(--sc-text);
+  cursor: pointer;
+  font-size: 1rem;
+
+  transition: border-color var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
+}
+
+.size-selector select:hover,
+.size-selector select:focus {
+  border-color: var(--sc-accent);
+  box-shadow: 0 0 0 3px var(--sc-accent-soft);
+}
+
+.size-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.size-box {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+
+  background: var(--sc-surface);
+  border: 1.5px solid var(--sc-border);
+  border-radius: var(--sc-radius-sm);
+  color: var(--sc-text-dark);
+  cursor: pointer;
+
+  font-size: 1rem;
+  font-weight: 650;
+
+  transition: border-color var(--sc-transition-fast), background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast);
+}
+
+.size-box:hover {
+  border-color: var(--sc-accent);
+}
+
+.size-box:active {
+  transform: scale(0.95);
+}
+
+.size-box.selected {
+  background: var(--sc-text-dark);
+  border-color: var(--sc-text-dark);
+  color: #fff;
+}
+
+.selected-size-note {
+  margin-top: 0.6rem;
+  color: var(--sc-muted);
+  font-size: 0.9rem;
+}
+
+/* ---- Action buttons ---- */
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.add-to-cart-detail,
+.order-now-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+
+  border: 0;
+  border-radius: var(--sc-radius-sm);
+  color: #fff;
+  cursor: pointer;
+
+  font-size: 1.1rem;
+  font-weight: 750;
+
+  transition: background-color var(--sc-transition-fast), color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
+}
+
+.add-to-cart-detail {
+  background: var(--sc-text-dark);
+}
+
+.add-to-cart-detail:hover {
+  background: var(--sc-accent);
+  color: var(--sc-text-dark);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
+}
+
+.order-now-btn {
+  background: var(--sc-success);
+}
+
+.order-now-btn:hover {
+  background: var(--sc-success-dark);
+  box-shadow: 0 8px 18px rgba(21, 128, 61, 0.18);
+}
+
+.add-to-cart-detail:active,
+.order-now-btn:active {
+  transform: scale(0.985);
+}
+
+.product-not-found {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 4rem 1.5rem;
+
+  color: var(--sc-muted);
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+
+/* ---- Price styling ---- */
+
+.detail-regular-price {
+  color: #111111;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.detail-regular-price del {
+  color: #111111;
+  text-decoration: line-through;
+  text-decoration-color: #dc3545;
+  text-decoration-thickness: 2px;
+}
+
+.detail-offer-price {
+  color: #15803d;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+
+/* ---- Live size stock message ---- */
+
+.stock-message {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.stock-message.in-stock {
+  color: #15803d;
+}
+
+.stock-message.out-of-stock {
+  color: #dc3545;
+}
+
+
+/* ---- Disabled purchase buttons ---- */
+
+.add-to-cart-detail:disabled,
+.order-now-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+
+/* ---- Responsive ---- */
+/* Desktop: keep two-column detail layout */
+@media (min-width: 769px) {
+  .product-detail {
+    flex-wrap: nowrap;
+  }
+
+  .product-info-section {
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Stack vertically */
+  .product-detail {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* In a column layout, `flex: 1 1 420px` would set a 420px *height*. */
+  .product-image-section,
+  .product-info-section {
+    flex: 0 0 auto;
+  }
+
+  .product-info-section h1 {
+    font-size: 1.9rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .title-share-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .product-info-section h1 {
+    font-size: 1.55rem;
+  }
+
+  .product-price {
+    font-size: 1.5rem;
+  }
+
+  .thumbnail {
+    width: 58px;
+  }
+}

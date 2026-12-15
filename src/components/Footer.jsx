@@ -1,5 +1,6 @@
 // src/components/Footer.jsx
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import './Footer.css';
 
 const Footer = () => {
   return (
