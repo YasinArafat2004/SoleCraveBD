@@ -238,9 +238,9 @@
     font-size: 0;
   }
 
-  .nav-links a span {
-    display: none;
-  }
+  .nav-links a span:not(.cart-badge) {
+  display: none;
+}
 
   .nav-links a svg {
     width: 1.3rem;

@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { products } from '../data';
 import Card from './Card';
 import { FaEllipsisH, FaTimes } from 'react-icons/fa';
@@ -9,6 +9,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-coverflow';
 import './Home.css';
+import useSnakeReveal from '../utils/useSnakeReveal';
 
 const shuffleArray = (arr) => {
   const shuffled = [...arr];
@@ -155,6 +156,10 @@ function Home({ searchTerm, isNavVisible, navbarHeight }) {
     return categoryMatch && searchMatch && brandMatch && priceMatch;
   });
 
+  // Scroll-reveal in snake order (see utils/useSnakeReveal.js)
+  const gridRef = useRef(null);
+  useSnakeReveal(gridRef, filteredProducts.map((p) => p.id));
+
   const tabsStyle = {
     position: 'sticky',
     top: isNavVisible ? `${navbarHeight}px` : '0',
@@ -195,7 +200,7 @@ function Home({ searchTerm, isNavVisible, navbarHeight }) {
 
       {activeCategory === 'All' && <OfferSlider />}
 
-      <div className="products-grid">
+      <div className="products-grid" ref={gridRef}>
         {filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
             <Card key={product.id} product={product} />

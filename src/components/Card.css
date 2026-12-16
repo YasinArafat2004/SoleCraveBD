@@ -207,3 +207,26 @@
     font-size: 0.88rem;
   }
 }
+
+
+/* ---- Scroll reveal (snake order) ----
+   Driven by utils/useSnakeReveal.js, which adds `.reveal-ready` to the grid,
+   sets --reveal-delay / --reveal-x per card and adds `.is-revealed` when a
+   card scrolls into view. Change the look here; change timing in the hook
+   (STEP_MS / SLIDE_PX). Skipped entirely for "reduce motion". */
+@media (prefers-reduced-motion: no-preference) {
+  .products-grid.reveal-ready .product-card-wrapper {
+    opacity: 0;
+    transform: translate3d(var(--reveal-x, 0px), 40px, 0) scale(0.98);
+    transition:
+      opacity 0.8s cubic-bezier(0.28, 0.11, 0.32, 1) var(--reveal-delay, 0ms),
+      transform 0.8s cubic-bezier(0.28, 0.11, 0.32, 1) var(--reveal-delay, 0ms),
+      box-shadow var(--sc-transition),
+      border-color var(--sc-transition);
+  }
+
+  .products-grid.reveal-ready .product-card-wrapper.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
