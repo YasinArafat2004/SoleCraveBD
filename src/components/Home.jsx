@@ -3,11 +3,7 @@ import { products } from '../data';
 import Card from './Card';
 import { FaEllipsisH, FaTimes } from 'react-icons/fa';
 
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Pagination, EffectCoverflow } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/pagination';
-import 'swiper/css/effect-coverflow';
+import HeroVideo from './HeroVideo';
 import './Home.css';
 import useSnakeReveal from '../utils/useSnakeReveal';
 
@@ -29,72 +25,6 @@ const homeCache = {
   maxPrice: '',
   brand: 'All',
   scrollY: 0,
-};
-
-const OfferSlider = () => {
-  const slides = [
-    { id: 1, image: '/images/products/adidas-zyrion-pro/adidas-zyrion-pro-1-d2a281.webp', title: 'New Collection 2027', subtitle: 'Step into style' },
-    { id: 2, image: '/images/products/nike-j1-guava-ice/img-7388.webp', title: 'Up to 40% Off', subtitle: 'Limited time offer' },
-    { id: 3, image: '/images/products/adidas-charcoal-black/img-20260926-133016-341.webp', title: 'Exclusive Sneakers', subtitle: 'Shop now' },
-    { id: 4, image: '/images/products/fear-of-god/fear-of-god-1-8a7d47.webp', title: 'winter Sale', subtitle: 'Get ready for winter' },
-    { id: 5, image: '/images/products/jordan-1-violate-mist/jordan-1-violate-mist-1-ae2322.webp', title: 'New Arrivals', subtitle: 'Check out the latest' },
-    { id: 6, image: '/images/products/adidas-adizero-evo-sl-black/img-0062.webp', title: 'Limited Edition', subtitle: 'Exclusive designs' },
-  ];
-
-  return (
-    <div className="offer-slider-wrapper">
-      <Swiper
-        modules={[Autoplay, Pagination, EffectCoverflow]}
-        className="mySwiper"
-        effect="coverflow"
-        centeredSlides={true}
-        slidesPerView={1.08}
-        spaceBetween={12}
-        loop={slides.length > 2}
-        speed={700}
-        grabCursor={true}
-        watchSlidesProgress={true}
-        autoplay={{
-          delay: 3500,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
-        pagination={{
-          clickable: true,
-          dynamicBullets: false,
-        }}
-        keyboard={{
-          enabled: true,
-        }}
-        coverflowEffect={{
-          rotate: 0,
-          stretch: 0,
-          depth: 100,
-          modifier: 1.2,
-          slideShadows: false,
-        }}
-        breakpoints={{
-          0: { slidesPerView: 1.04, spaceBetween: 8 },
-          480: { slidesPerView: 1.12, spaceBetween: 12 },
-          768: { slidesPerView: 1.35, spaceBetween: 20 },
-          1024: { slidesPerView: 1.55, spaceBetween: 24 },
-          1440: { slidesPerView: 1.7, spaceBetween: 30 },
-        }}
-      >
-        {slides.map((slide) => (
-          <SwiperSlide key={slide.id}>
-            <div className="slide">
-              <img src={slide.image} alt={slide.title} loading="lazy" decoding="async" />
-              <div className="slide-overlay">
-                <h2>{slide.title}</h2>
-                <p>{slide.subtitle}</p>
-              </div>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
-  );
 };
 
 function Home({ searchTerm, isNavVisible, navbarHeight }) {
@@ -198,7 +128,7 @@ function Home({ searchTerm, isNavVisible, navbarHeight }) {
         </div>
       </div>
 
-      {activeCategory === 'All' && <OfferSlider />}
+      <HeroVideo hidden={activeCategory !== 'All'} />
 
       <div className="products-grid" ref={gridRef}>
         {filteredProducts.length > 0 ? (

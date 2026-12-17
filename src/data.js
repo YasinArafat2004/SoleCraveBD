@@ -548,6 +548,20 @@ export const products = [
       "/images/products/air-force-1-red-white/air-force-1-red-white-3-2a576f.webp",
       "/images/products/air-force-1-red-white/air-force-1-red-white-4-c4f504.webp"
     ]
+  },{
+    id: 38,
+  name:"Nike Air Force 1 Low Cream",
+    brand: "nike",
+    regularPrice: 3800,
+    price: 3200,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43','EU 44'],
+   image: "/images/products/af1-cream/af1-cream-4-9ef6db.webp",
+    images: [
+      "/images/products/af1-cream/af1-cream-2-641f96.webp",
+      "/images/products/af1-cream/af1-cream-3-0f04b2.webp",
+      "/images/products/af1-cream/af1-cream-1-443733.webp"
+    ]
   }
 
 ];
