@@ -109,8 +109,8 @@ export const products = [
     image: "/images/products/jordan-1-mocha/img-7695.webp", 
     brand: "nike",
     regularPrice: 3000,
-    price: 1800, 
-    category: "Man",
+    price: 2200, 
+    category: "all",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     images: [
       "/images/products/jordan-1-mocha/img-7697.webp",

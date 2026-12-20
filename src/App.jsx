@@ -9,6 +9,7 @@ import About from './components/About';
 import LoadingScreen from './components/LoadingScreen';
 import Footer from './components/Footer';
 import FacebookBrowserAlert from './components/FacebookBrowserAlert';
+import playRefreshSound from './utils/refreshSound';
 import './App.css';
 
 const SPLASH_VISIBLE_MS = 1500;
@@ -34,6 +35,10 @@ function App() {
       clearTimeout(removeTimer);
     };
   }, []);
+
+useEffect(() => {
+  playRefreshSound();
+}, []);
 
   useEffect(() => {
     const handleScroll = () => {
