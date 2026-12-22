@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { products } from '../data';
 import Card from './Card';
-import { FaEllipsisH, FaTimes } from 'react-icons/fa';
+import { FaFilter, FaTimes } from 'react-icons/fa';
 
 import HeroVideo from './HeroVideo';
 import './Home.css';
@@ -90,12 +90,9 @@ function Home({ searchTerm, isNavVisible, navbarHeight }) {
   const gridRef = useRef(null);
   useSnakeReveal(gridRef, filteredProducts.map((p) => p.id));
 
+  // Only the dynamic part stays inline; the rest is in Home.css (.sticky-header-wrapper)
   const tabsStyle = {
-    position: 'sticky',
     top: isNavVisible ? `${navbarHeight}px` : '0',
-    zIndex: 999,
-    backgroundColor: '#f4f4f4',
-    padding: '0.5rem 2rem',
   };
 
   return (
@@ -115,8 +112,14 @@ function Home({ searchTerm, isNavVisible, navbarHeight }) {
           </div>
 
           <div className="filter-menu-container">
-            <button className="filter-dots-btn" onClick={() => setShowMenu(!showMenu)}>
-              <FaEllipsisH />
+            <button
+              className="filter-dots-btn"
+              onClick={() => setShowMenu(!showMenu)}
+              aria-label="Filters"
+              aria-expanded={showMenu}
+              title="Filters"
+            >
+              <FaFilter />
             </button>
             {showMenu && (
               <div className="filter-dropdown">

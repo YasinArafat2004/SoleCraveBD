@@ -31,13 +31,91 @@
   object-position: center;
 }
 
+/* ---- Click-through link (covers the whole video) ---- */
+
+.hero-video__link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.hero-video__link:focus-visible {
+  outline: 3px solid var(--sc-accent);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+
+/* ---- Dark fade behind the text ---- */
+
+.hero-video__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 45%);
+}
+
+/* ---- Typewriter text (bottom-left) ---- */
+
+.hero-video__type {
+  position: absolute;
+  left: clamp(16px, 3vw, 32px);
+  bottom: clamp(14px, 2.6vw, 28px);
+  z-index: 2;
+
+  /* leave room for the mute button on the right */
+  max-width: calc(100% - clamp(16px, 3vw, 32px) - 80px);
+  margin: 0;
+
+  color: #fff;
+  font-size: clamp(1.15rem, 3.4vw, 2.2rem);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: left;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  pointer-events: none;           /* clicks go through to the video link */
+  min-height: 1.2em;
+}
+
+.hero-video__caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  background: var(--sc-accent);
+  animation: heroCaretBlink 1s steps(1) infinite;
+}
+
+@keyframes heroCaretBlink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video__caret {
+    animation: none;
+  }
+}
+
+/* Text for screen readers only */
+.hero-video__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ---- Mute / unmute button (bottom-right) ---- */
 
 .hero-video__mute {
   position: absolute;
   right: clamp(12px, 2vw, 20px);
   bottom: clamp(12px, 2vw, 20px);
-  z-index: 2;
+  z-index: 3;
 
   display: inline-flex;
   align-items: center;

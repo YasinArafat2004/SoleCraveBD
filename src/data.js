@@ -537,7 +537,7 @@ export const products = [
   {
     id: 37,
   name:"AF-1 NF marron",
-    brand: "adidas",
+    brand: "nike",
     regularPrice: 3800,
     price: 3200,
     category: "All",

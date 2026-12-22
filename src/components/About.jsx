@@ -1,15 +1,15 @@
-
 import { thumb } from '../utils/img';
 import { useParams, useNavigate } from 'react-router-dom';
 import { products } from '../data';
-import { useState } from 'react';
+import { useState, useLayoutEffect } from 'react';
 import { useCart } from './CartContext';
 import OrderModal from './OrderModal';
 import { SHOE_SIZES } from '../constants';
 import ShareButton from './ShareButton';
+import SimilarProducts from './SimilarProducts';
 import './About.css';
 
-const About = () => {
+const ProductDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
@@ -215,6 +215,8 @@ Phone: ${phone}`;
         </div>
       </div>
 
+      <SimilarProducts product={product} />
+
       {showOrderForm && (
         <OrderModal
           onClose={() => setShowOrderForm(false)}
@@ -240,6 +242,22 @@ Phone: ${phone}`;
       )}
     </div>
   );
+};
+
+// Wrapper for the product page:
+//  - key={id} re-mounts the page (fresh image / size selection) whenever the
+//    product changes, e.g. when a "More from <brand>" card is clicked;
+//  - the layout effect jumps to the very top (instantly, before the page is
+//    painted) every time a product opens, so people always see the product
+//    first and the suggestions only when they scroll down.
+const About = () => {
+  const { id } = useParams();
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [id]);
+
+  return <ProductDetail key={id} />;
 };
 
 export default About;

@@ -11,8 +11,21 @@
 .home-container {
   width: min(100%, var(--sc-content-max));
   margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 3rem) var(--sc-page-padding);
+  /* No top padding: the category bar sits directly under the navbar. */
+  padding: 0 var(--sc-page-padding) clamp(1.5rem, 4vw, 3rem);
   flex: 1;
+}
+
+/* Category bar (All / Man / Woman + filter). `top` is set inline in Home.jsx.
+   The bar is as wide as the navbar (negative margin cancels the container's
+   side padding), while the tabs and the filter icon line up with the page
+   content: tabs on the far left, filter on the far right. */
+.sticky-header-wrapper {
+  position: sticky;
+  z-index: 999;
+  margin-inline: calc(var(--sc-page-padding) * -1);
+  padding: 0.5rem var(--sc-page-padding);
+  background-color: #f4f4f4;
 }
 
 .header-top-row {
@@ -25,11 +38,7 @@
 .category-tabs {
   width: 100%;
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
   gap: 0.7rem;
-  padding: 0.75rem var(--sc-page-padding);
-  border-bottom: 1px solid var(--sc-border);
 }
 
 .tab-btn {
@@ -66,7 +75,7 @@
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
 }
 
-/* ---- Three-dots filter menu ---- */
+/* ---- Filter menu (funnel icon button + dropdown) ---- */
 
 .filter-menu-container {
   position: relative;
@@ -76,11 +85,15 @@
 .filter-dots-btn {
   display: flex;
   align-items: center;
-  padding: 0.5rem;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;   /* icon itself lines up with the right edge of the page content */
+  padding: 0;
   border: none;
   background: none;
   color: #333;
-  font-size: 30px;
+  font-size: 20px;
   cursor: pointer;
   transition: color var(--sc-transition-fast);
 }
@@ -319,10 +332,6 @@
     padding: 1.5rem;
   }
 
-  .sticky-header-wrapper {
-    padding: 0.5rem 1rem;
-  }
-
   /* Product grid */
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -332,7 +341,6 @@
 
 @media (max-width: 520px) {
   .home-container {
-    padding-top: 1.25rem;
     padding-bottom: 2rem;
   }
 
