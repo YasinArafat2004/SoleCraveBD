@@ -45,7 +45,7 @@ export const products = [
   },
   { 
     id: 4, 
-    name: "Adidas adizero evo sl-Black", 
+    name: "adizero evo sl Black 1", 
     image: "/images/products/adidas-adizero-evo-sl-black/img-0062.webp", 
     brand: "adidas",
     regularPrice: 3800,
@@ -77,6 +77,8 @@ export const products = [
     id: 6, 
     name: "Adidas campus 00 grey", 
     image: "/images/products/adidas-campus-00-grey/img-7060.webp", 
+    colorGroup: "adidas-campus-00",
+    colorName: "Grey",
     brand: "adidas",
     regularPrice: 3000,
     price: 2500, 
@@ -151,13 +153,15 @@ export const products = [
   },
   { 
     id: 11, 
-    name: "campus black", 
-    image: "/images/products/campus-black/img-7657.webp", 
+    name: "Adidas campus 00 black", 
+    colorGroup: "adidas-campus-00",
+    colorName:"black",
     brand: "adidas",
     regularPrice: 3000,
     price: 2500, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+    image: "/images/products/campus-black/img-7657.webp", 
     images: [
       "/images/products/campus-black/img-7661.webp",
       "/images/products/campus-black/img-7658.webp",
@@ -167,12 +171,12 @@ export const products = [
   { 
     id: 12, 
     name: "Nike J1 Guava Ice", 
-    image: "/images/products/nike-j1-guava-ice/img-7388.webp",
     brand: "nike",
     regularPrice: 2500, 
     price: 1800, 
     category: "All",
     sizes: ['EU 40', 'EU 41'],
+    image: "/images/products/nike-j1-guava-ice/img-7388.webp",
     images: [
       "/images/products/nike-j1-guava-ice/img-7389.webp",
       "/images/products/nike-j1-guava-ice/img-7390.webp",
@@ -197,6 +201,8 @@ export const products = [
   {
     id: 14,
     name: "Adidas charcoal black",
+    colorGroup: "adidas-campus-00",
+    colorName: "charcoal",
     image: "/images/products/adidas-charcoal-black/img-20260926-133016-341.webp",
     brand: "adidas",
     regularPrice: 3000,
@@ -506,7 +512,9 @@ export const products = [
   },
   {
     id: 35,
-  name:"Adizero evo SL 2",
+  name:"Adizero evo SL 2 blue",
+  colorName: "Blue",
+  colorGroup: "adizero-evo-sl-2",
     brand: "adidas",
     regularPrice: 3800,
     price: 3200,
@@ -562,6 +570,70 @@ export const products = [
       "/images/products/af1-cream/af1-cream-3-0f04b2.webp",
       "/images/products/af1-cream/af1-cream-1-443733.webp"
     ]
+  },
+  {
+    id: 39,
+  name:"Nike SB dragon low",
+    brand: "nike",
+    regularPrice: 3800,
+    price: 3200,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43','EU 44'],
+    image: "/images/products/nike-sb-dragon/nike-sb-dragon-1-16662d.webp",
+    images: [
+      "/images/products/nike-sb-dragon/nike-sb-dragon-2-b1343c.webp",
+      "/images/products/nike-sb-dragon/nike-sb-dragon-3-1bd5ce.webp",
+      "/images/products/nike-sb-dragon/nike-sb-dragon-4-fed981.webp"
+    ]
+  },
+  {
+    id: 40,
+    name:"adidas adizero evo SL 2.0 black",
+    colorName: "Black",
+    colorGroup: "adizero-evo-sl-2",
+    brand: "adidas",
+    regularPrice: 3800,
+    price: 3200,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43','EU 44', 'EU 45'],
+    image: "/images/products/adizero-evo-sl-2-black/adizero-evo-sl-2-black-1-1c9717.webp",
+    images: [
+      "/images/products/adizero-evo-sl-2-black/adizero-evo-sl-2-black-2-17df9d.webp",
+      "/images/products/adizero-evo-sl-2-black/adizero-evo-sl-2-black-3-b0ed74.webp",
+      "/images/products/adizero-evo-sl-2-black/adizero-evo-sl-2-black-4-80038b.webp"
+    ]
+  },
+  {
+    id: 41,
+    name:"adidas adizero evo SL 2.0 pastel",
+    colorGroup: "adizero-evo-sl-2",
+    colorName: "Pastel",
+    brand: "adidas",
+    regularPrice: 3800,
+    price: 3200,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43','EU 44', 'EU 45'],
+    image: "/images/products/adizero-evo-sl-2-pastel/adizero-evo-sl-2-pastel-1-4dc94a.webp",
+    images: [
+      "/images/products/adizero-evo-sl-2-pastel/adizero-evo-sl-2-pastel-2-1fa2d9.webp",
+      "/images/products/adizero-evo-sl-2-pastel/adizero-evo-sl-2-pastel-3-f302e9.webp",
+      "/images/products/adizero-evo-sl-2-pastel/adizero-evo-sl-2-pastel-4-e9dbaf.webp"
+    ]
+  },
+  {
+    id: 42,
+    name:"jordan 1 low black white",
+    brand: "nike ",
+    regularPrice: 3800,
+    price: 3200,
+    category: "All",
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43','EU 44'],
+    image: "/images/products/jordan-1-b-w-low/jordan-1-b-w-low-1-64aa62.webp",
+    images: [
+      "/images/products/jordan-1-b-w-low/jordan-1-b-w-low-2-52f59e.webp",
+      "/images/products/jordan-1-b-w-low/jordan-1-b-w-low-3-7ed4d3.webp",
+      "/images/products/jordan-1-b-w-low/jordan-1-b-w-low-4-439a9a.webp"
+    ]
+  
   }
-
 ];
