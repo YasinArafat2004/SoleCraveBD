@@ -7,6 +7,7 @@ import OrderModal from './OrderModal';
 import { SHOE_SIZES } from '../constants';
 import ShareButton from './ShareButton';
 import SimilarProducts from './SimilarProducts';
+import ColorSwatches from './ColorSwatches';
 import './About.css';
 
 const ProductDetail = () => {
@@ -153,6 +154,9 @@ Phone: ${phone}`;
           <p className="product-category">
             Category: {product.category}
           </p>
+
+          {/* Other colours of this shoe (each opens its own product page) */}
+          <ColorSwatches product={product} variant="detail" />
 
           {/* Shoe size selection */}
           <div className="size-selector">

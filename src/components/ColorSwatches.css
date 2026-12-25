@@ -1,0 +1,104 @@
+/* =========================================================
+   COLOUR SWATCHES  (components/ColorSwatches.jsx)
+   Small photos of the other colour versions of a shoe.
+   - on product cards  (.color-swatches--card)
+   - on the product page (.product-colors / .color-swatches--detail)
+   ========================================================= */
+
+.color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.color-swatch {
+  display: block;
+  width: 42px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+
+  background: linear-gradient(180deg, #f8f8f9 0%, #efeff1 100%);
+  border: 2px solid var(--sc-border);
+  border-radius: var(--sc-radius-sm);
+  cursor: pointer;
+
+  transition: border-color var(--sc-transition-fast), transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast);
+}
+
+.color-swatch__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+a.color-swatch:hover {
+  border-color: var(--sc-accent);
+  transform: translateY(-2px);
+}
+
+a.color-swatch:focus-visible {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 2px;
+}
+
+/* ---- On product cards: pinned to the bottom of the card body ---- */
+
+.color-swatches--card {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* ---- On the product page ---- */
+
+.product-colors {
+  margin: 1.5rem 0;
+}
+
+.product-colors__label {
+  margin: 0 0 0.55rem;
+  color: var(--sc-text-dark);
+  font-weight: 700;
+}
+
+.product-colors__label strong {
+  font-weight: 800;
+}
+
+.color-swatches--detail {
+  gap: 0.65rem;
+}
+
+.color-swatches--detail .color-swatch {
+  width: 68px;
+}
+
+/* the colour you are looking at right now */
+.color-swatch.is-current {
+  border-color: var(--sc-text-dark);
+  box-shadow: 0 0 0 3px var(--sc-accent-soft);
+  cursor: default;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 520px) {
+  .color-swatch {
+    width: 34px;
+    border-width: 1.5px;
+  }
+
+  .color-swatches--card {
+    gap: 0.35rem;
+    padding-top: 0.4rem;
+  }
+
+  .color-swatches--detail .color-swatch {
+    width: 58px;
+  }
+}

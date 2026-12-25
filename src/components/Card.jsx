@@ -1,6 +1,7 @@
 import { thumb } from '../utils/img';
 import { useNavigate } from 'react-router-dom';
 import ShareButton from './ShareButton';
+import ColorSwatches from './ColorSwatches';
 import './Card.css';
 
 const Card = ({ product }) => {
@@ -44,6 +45,9 @@ const Card = ({ product }) => {
               {hasDiscount ? 'Offer Price' : 'Price'}: {product.price} ৳
             </span>
           </div>
+
+          {/* other colours of this shoe (if it has any) */}
+          <ColorSwatches product={product} variant="card" />
         </div>
       </div>
     </div>
