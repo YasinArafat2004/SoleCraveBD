@@ -385,7 +385,7 @@ export const products = [
     regularPrice: 2800,
     price: 2200,
     category: "All",
-    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43','EU 44'],
   
   },
   {
