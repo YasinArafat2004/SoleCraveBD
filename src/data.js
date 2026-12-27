@@ -336,6 +336,8 @@ export const products = [
   {
     id: 23,
     name: "Adidas samba maroon",
+    colorGroup: "samba",
+    colorName: "maroon",
     image: "/images/products/adidas-samba-maroon/img-3317.webp",
     brand: "adidas",
     regularPrice: 2500,
@@ -351,6 +353,8 @@ export const products = [
   {
     id: 24,
     name: "Adidas samba OG",
+    colorGroup: "samba",
+    colorName: "white",
     image: "/images/products/adidas-samba-og/img-7092.webp",
     brand: "adidas",
     regularPrice: 2500,
