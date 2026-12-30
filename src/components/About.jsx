@@ -9,6 +9,7 @@ import ShareButton from './ShareButton';
 import SimilarProducts from './SimilarProducts';
 import ColorSwatches from './ColorSwatches';
 import './About.css';
+import { trackClick } from '../utils/trackClick';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -76,6 +77,7 @@ const ProductDetail = () => {
 
     if (!isInStock(selectedSize)) return;
 
+    trackClick('add_to_cart', product, selectedSize);
     addToCart(product, selectedSize);
     alert(`Added ${product.name} (Size: ${selectedSize}) to cart!`);
   };
@@ -88,6 +90,7 @@ const ProductDetail = () => {
 
     if (!isInStock(selectedSize)) return;
 
+    trackClick('order_now', product, selectedSize);
     setShowOrderForm(true);
   };
 

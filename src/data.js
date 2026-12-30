@@ -2,6 +2,8 @@ export const products = [
   { 
     id: 1, 
     name: "Mind 001 blue light", 
+    colorGroup: "mind-001",
+    colorName: "blue light",
     image: "/images/products/mind-001-blue-light/img-1085.webp", 
     brand: "nike",
     regularPrice: 3500,
@@ -186,12 +188,14 @@ export const products = [
   { 
     id: 13, 
     name: "Mind 001 off-white", 
-    image: "/images/products/mind-001-off-white/img-0297.webp", 
+    colorGroup: "mind-001",
+    colorName: "off-white",
     brand: "nike",
     regularPrice: 3500,
     price: 3000, 
     category: "Man",
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+    image: "/images/products/mind-001-off-white/img-0297.webp", 
     images: [
       "/images/products/mind-001-off-white/img-0292.webp",
       "/images/products/mind-001-off-white/img-0293.webp",
